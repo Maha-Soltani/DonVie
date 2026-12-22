@@ -1,0 +1,51 @@
+{% extends "centres/base_centre.html" %}
+
+{% block contenu_centre %}
+
+<a href="{% url 'centre_rdv' %}" class="text-decoration-none">← Retour aux rendez-vous</a>
+<h1 class="h3 fw-bold mt-2 mb-4">Nouveau rendez-vous</h1>
+
+<div class="col-lg-6">
+
+  {% if form.errors %}
+  <div class="alert alert-danger" role="alert">
+    <ul class="mb-0">
+      {% for erreur in form.non_field_errors %}<li>{{ erreur }}</li>{% endfor %}
+      {% for champ in form %}
+        {% for erreur in champ.errors %}<li><b>{{ champ.label }} :</b> {{ erreur }}</li>{% endfor %}
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  <form method="post" class="card card-body p-4">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label for="donneur" class="form-label">Donneur *</label>
+      <select id="donneur" name="donneur" class="form-select" required>
+        <option value="">Choisir…</option>
+        {% for d in donneurs %}
+        <option value="{{ d.pk }}"
+          {% if form.donneur.value|stringformat:"s" == d.pk|stringformat:"s" %}selected{% endif %}>
+          {{ d }}{% if d.candidature.groupe_sanguin %} ({{ d.candidature.groupe_sanguin }}){% endif %}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="mb-3">
+      <label for="date_heure" class="form-label">Date et heure *</label>
+      <input id="date_heure" name="date_heure" type="datetime-local" class="form-control"
+             value="{{ form.date_heure.value|default:'' }}" required>
+    </div>
+    <p class="small text-secondary">
+      Le rendez-vous est créé dans le centre {{ centre.nom }}. Le donneur le verra
+      dans son espace.
+    </p>
+    <div class="d-flex gap-2">
+      <button class="btn btn-primary" type="submit">Créer le rendez-vous</button>
+      <a class="btn btn-outline-secondary" href="{% url 'centre_rdv' %}">Annuler</a>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

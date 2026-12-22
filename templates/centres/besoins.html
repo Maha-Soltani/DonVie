@@ -1,0 +1,54 @@
+{% extends "centres/base_centre.html" %}
+
+{% block contenu_centre %}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h3 fw-bold mb-0">Besoins en sang</h1>
+  <a class="btn btn-primary" href="{% url 'centre_besoin_nouveau' %}">+ Publier un besoin</a>
+</div>
+<p class="text-secondary">Ces publications sont visibles par tous les donneurs sur la page d’accueil de leur espace.</p>
+
+{% for b in besoins %}
+<div class="card mb-3">
+  <div class="card-body">
+    <div class="d-flex flex-wrap justify-content-between gap-2">
+      <div>
+        <div class="d-flex flex-wrap gap-2 mb-2">
+          {% if b.urgence == 'critique' %}<span class="badge text-bg-danger">Critique</span>
+          {% elif b.urgence == 'urgente' %}<span class="badge text-bg-warning">Urgente</span>
+          {% else %}<span class="badge text-bg-secondary">Normale</span>{% endif %}
+          <span class="badge text-bg-light border">{{ b.groupe_sanguin|default:"Tous les groupes" }}</span>
+          {% if b.en_cours %}<span class="badge text-bg-success">{{ b.statut_libelle }}</span>
+          {% else %}<span class="badge text-bg-secondary">{{ b.statut_libelle }}</span>{% endif %}
+        </div>
+        <h2 class="h5 mb-1">{{ b.titre }}</h2>
+        <p class="mb-2">{{ b.message|linebreaksbr }}</p>
+        <div class="small text-secondary">
+          Publié le {{ b.date_publication|date:"d/m/Y à H:i" }}
+          {% if b.date_limite %}· valable jusqu’au {{ b.date_limite|date:"d/m/Y" }}{% endif %}
+        </div>
+      </div>
+      <div class="d-flex gap-2 align-items-start">
+        {% if b.en_cours %}
+        <form method="post" action="{% url 'centre_besoin_cloturer' b.pk %}"
+              onsubmit="return confirm('Clôturer cette publication ? Les donneurs ne la verront plus.');">
+          {% csrf_token %}
+          <button class="btn btn-sm btn-outline-secondary" type="submit">Clôturer</button>
+        </form>
+        {% endif %}
+        <form method="post" action="{% url 'centre_besoin_supprimer' b.pk %}"
+              onsubmit="return confirm('Supprimer définitivement cette publication ?');">
+          {% csrf_token %}
+          <button class="btn btn-sm btn-outline-danger" type="submit">Supprimer</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% empty %}
+<div class="card"><div class="card-body text-secondary">
+  Aucune publication pour le moment. Cliquez sur « Publier un besoin » pour alerter les donneurs.
+</div></div>
+{% endfor %}
+
+{% endblock %}

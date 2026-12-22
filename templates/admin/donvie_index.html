@@ -1,0 +1,117 @@
+{% extends "admin/index.html" %}
+{% load i18n static %}
+
+{% block content %}
+<div id="content-main" class="app-list">
+
+  <!-- À traiter -->
+  <div class="module a-traiter">
+    <h2>À traiter</h2>
+    <div class="a-traiter-liste">
+      <a class="a-traiter-carte {% if a_traiter.candidatures %}urgent{% endif %}"
+         href="{% url 'admin:candidatures_candidature_changelist' %}?statut=en_attente">
+        <b>{{ a_traiter.candidatures }}</b><span>candidature{% if a_traiter.candidatures > 1 %}s{% endif %} en attente</span>
+      </a>
+      <a class="a-traiter-carte {% if a_traiter.profils %}urgent{% endif %}"
+         href="{% url 'admin:donneurs_demandeprofil_changelist' %}?statut__exact=en_attente">
+        <b>{{ a_traiter.profils }}</b><span>modification{% if a_traiter.profils > 1 %}s{% endif %} de profil à examiner</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Chiffres clés -->
+  <div class="module">
+    <h2>Chiffres clés</h2>
+    <div class="kpi-grille">
+      <div class="kpi"><b>{{ kpi.total_candidatures }}</b><span>Candidatures reçues</span></div>
+      <div class="kpi"><b>{% if kpi.taux_acceptation is None %}—{% else %}{{ kpi.taux_acceptation }} %{% endif %}</b><span>Taux d’acceptation</span></div>
+      <div class="kpi"><b>{{ kpi.nb_donneurs }}</b><span>Donneurs inscrits</span></div>
+      <div class="kpi"><b>{{ kpi.dons_effectues }}</b><span>Dons effectués</span></div>
+      <div class="kpi"><b>{{ kpi.rdv_a_venir }}</b><span>Rendez-vous à venir</span></div>
+      <div class="kpi"><b>{{ kpi.delai }}</b><span>Délai moyen de décision</span></div>
+    </div>
+  </div>
+
+  <!-- Graphiques -->
+  <div class="module">
+    <h2>Statistiques</h2>
+    <div class="graphiques">
+      <div class="graphique"><h3>Candidatures par statut</h3><div class="zone"><canvas id="graphStatuts"></canvas></div></div>
+      <div class="graphique large"><h3>Candidatures et dons effectués (6 derniers mois)</h3><div class="zone"><canvas id="graphMois"></canvas></div></div>
+      <div class="graphique"><h3>Donneurs par groupe sanguin</h3><div class="zone"><canvas id="graphGroupes"></canvas></div></div>
+    </div>
+
+    <div class="deux-colonnes">
+      <div>
+        <h3>Donneurs par tranche d’âge</h3>
+        {% for t in tranches %}
+        <div class="barre-ligne"><span>{{ t.libelle }}</span><span>{{ t.n }} ({{ t.pct }} %)</span></div>
+        <div class="barre"><div style="width: {{ t.pct }}%"></div></div>
+        {% endfor %}
+        <h3>Villes les plus représentées</h3>
+        <table>
+          {% for ville, n in villes %}<tr><td>{{ ville }}</td><td class="num"><b>{{ n }}</b></td></tr>
+          {% empty %}<tr><td>Aucun donneur pour le moment.</td></tr>{% endfor %}
+        </table>
+      </div>
+      <div>
+        <h3>Rendez-vous par centre</h3>
+        <table>
+          <thead><tr><th>Centre</th><th class="num">Planifiés</th><th class="num">Effectués</th><th class="num">Annulés</th></tr></thead>
+          <tbody>
+            {% for centre in centres %}
+            <tr><td>{{ centre.nom }} – {{ centre.ville }}</td><td class="num">{{ centre.planifies }}</td>
+                <td class="num"><b>{{ centre.effectues }}</b></td><td class="num">{{ centre.annules }}</td></tr>
+            {% empty %}<tr><td colspan="4">Aucun centre.</td></tr>{% endfor %}
+          </tbody>
+        </table>
+        <h3>Demandes de modification de rendez-vous</h3>
+        <table>
+          <tr><td>En attente</td><td class="num"><b>{{ demandes.en_attente }}</b></td></tr>
+          <tr><td>Acceptées</td><td class="num"><b>{{ demandes.acceptee }}</b></td></tr>
+          <tr><td>Refusées</td><td class="num"><b>{{ demandes.refusee }}</b></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gestion des données -->
+  {% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}
+</div>
+
+{{ graphiques|json_script:"donnees-graphiques" }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.js"></script>
+<script>
+(function () {
+  if (typeof Chart === 'undefined') { return; }   // sans connexion : les chiffres restent visibles
+  var d = JSON.parse(document.getElementById('donnees-graphiques').textContent);
+  var style = getComputedStyle(document.documentElement);
+  var texte = style.getPropertyValue('--body-fg').trim() || '#333';
+  var grille = style.getPropertyValue('--hairline-color').trim() || '#e8e8e8';
+  var rouge = '#c0152f', gris = '#8a8f9c';
+  Chart.defaults.color = texte;
+  Chart.defaults.borderColor = grille;
+  var axeY = { beginAtZero: true, ticks: { precision: 0 } };
+
+  new Chart(document.getElementById('graphStatuts'), {
+    type: 'doughnut',
+    data: { labels: d.statuts.etiquettes,
+            datasets: [{ data: d.statuts.valeurs, backgroundColor: ['#f0a400', '#198754', '#dc3545'], borderWidth: 0 }] },
+    options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+  });
+  new Chart(document.getElementById('graphMois'), {
+    type: 'bar',
+    data: { labels: d.mois.etiquettes, datasets: [
+      { label: 'Candidatures reçues', data: d.mois.candidatures, backgroundColor: gris },
+      { label: 'Dons effectués', data: d.mois.dons, backgroundColor: rouge } ] },
+    options: { maintainAspectRatio: false, scales: { y: axeY } }
+  });
+  new Chart(document.getElementById('graphGroupes'), {
+    type: 'bar',
+    data: { labels: d.groupes.etiquettes,
+            datasets: [{ label: 'Donneurs', data: d.groupes.valeurs, backgroundColor: rouge }] },
+    options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: axeY } }
+  });
+})();
+</script>
+{% endblock %}

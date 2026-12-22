@@ -1,0 +1,13 @@
+{% extends "admin/change_form.html" %}
+
+{% block submit_buttons_bottom %}
+{% if peut_decider %}
+<div class="submit-row decisions">
+  <input type="submit" name="_accepter" value="✔ Appliquer les modifications" class="default">
+  <input type="submit" name="_refuser" value="✖ Refuser la demande" class="bouton-refus"
+         onclick="return confirm('Refuser cette demande ? Le motif saisi dans « Réponse » sera visible par le donneur.');">
+  <p class="aide">Pour refuser, expliquez la raison dans le champ « Réponse » ci-dessus.</p>
+</div>
+{% endif %}
+{{ block.super }}
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends "centres/base_centre.html" %}
+
+{% block contenu_centre %}
+
+<a href="{% url 'centre_tableau' %}" class="text-decoration-none">← Retour au tableau de bord</a>
+<h1 class="h3 fw-bold mt-2 mb-4">Demande de modification</h1>
+
+<div class="row g-4">
+
+  <!-- Résumé de la demande -->
+  <div class="col-lg-5">
+    <div class="card">
+      <div class="card-body">
+        <h2 class="h5 mb-3">{{ rdv.donneur }}</h2>
+        <dl class="row mb-0">
+          <dt class="col-sm-5">Rendez-vous actuel</dt>
+          <dd class="col-sm-7">{{ rdv.date_heure|date:"l d/m/Y à H:i" }}</dd>
+          <dt class="col-sm-5">Date souhaitée</dt>
+          <dd class="col-sm-7"><b>{{ d.nouvelle_date|date:"l d/m/Y" }}</b></dd>
+          <dt class="col-sm-5">Motif</dt>
+          <dd class="col-sm-7">{{ d.motif }}</dd>
+          <dt class="col-sm-5">Demande du</dt>
+          <dd class="col-sm-7">{{ d.date_demande|date:"d/m/Y H:i" }}</dd>
+          <dt class="col-sm-5">Téléphone</dt>
+          <dd class="col-sm-7">{{ rdv.donneur.candidature.telephone }}</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+
+    {% if d.statut == 'en_attente' and rdv.statut == 'planifie' %}
+
+      {% if form_accepter.errors or form_refuser.errors %}
+      <div class="alert alert-danger" role="alert">
+        <ul class="mb-0">
+          {% for champ in form_accepter %}{% for erreur in champ.errors %}<li><b>{{ champ.label }} :</b> {{ erreur }}</li>{% endfor %}{% endfor %}
+          {% for champ in form_refuser %}{% for erreur in champ.errors %}<li><b>{{ champ.label }} :</b> {{ erreur }}</li>{% endfor %}{% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      <!-- Accepter -->
+      <div class="card mb-4">
+        <div class="card-body">
+          <h2 class="h5 mb-3">Accepter et déplacer le rendez-vous</h2>
+          <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="accepter">
+            <div class="mb-3">
+              <label for="date_heure" class="form-label">Nouvelle date et heure *</label>
+              <input id="date_heure" name="date_heure" type="datetime-local" class="form-control"
+                     value="{% if form_accepter %}{{ form_accepter.date_heure.value|default:'' }}{% else %}{{ proposition|date:'Y-m-d' }}T{{ proposition|date:'H:i' }}{% endif %}"
+                     required>
+            </div>
+            <div class="mb-3">
+              <label for="reponse_ok" class="form-label">Message au donneur (facultatif)</label>
+              <textarea id="reponse_ok" name="reponse" rows="2" maxlength="500"
+                        class="form-control">{% if form_accepter %}{{ form_accepter.reponse.value|default:'' }}{% endif %}</textarea>
+            </div>
+            <button class="btn btn-success" type="submit">✔ Accepter la demande</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Refuser -->
+      <div class="card">
+        <div class="card-body">
+          <h2 class="h5 mb-3">Refuser la demande</h2>
+          <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="refuser">
+            <div class="mb-3">
+              <label for="reponse_non" class="form-label">Réponse au donneur *</label>
+              <textarea id="reponse_non" name="reponse" rows="2" maxlength="500"
+                        class="form-control" required>{% if form_refuser %}{{ form_refuser.reponse.value|default:'' }}{% endif %}</textarea>
+            </div>
+            <button class="btn btn-outline-danger" type="submit">✖ Refuser la demande</button>
+          </form>
+        </div>
+      </div>
+
+    {% else %}
+
+      <div class="card">
+        <div class="card-body">
+          <h2 class="h5 mb-3">Réponse</h2>
+          <p class="mb-1">Statut : <b>{{ d.get_statut_display }}</b></p>
+          {% if d.date_reponse %}<p class="mb-1 text-secondary">Le {{ d.date_reponse|date:"d/m/Y H:i" }}</p>{% endif %}
+          {% if d.reponse %}<p class="mb-0">{{ d.reponse }}</p>{% endif %}
+        </div>
+      </div>
+
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

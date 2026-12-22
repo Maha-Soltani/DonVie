@@ -1,0 +1,61 @@
+{% extends "donneurs/base_donneur.html" %}
+
+{% block contenu_donneur %}
+
+<a href="{% url 'donneur_accueil' %}" class="text-decoration-none">← Retour aux besoins en sang</a>
+<h1 class="h3 fw-bold mt-2 mb-4">Donner mon sang</h1>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <div class="small text-secondary mb-1">Publication de {{ besoin.centre.nom }}</div>
+    <h2 class="h5 mb-2">{{ besoin.titre }}</h2>
+    <p class="mb-0">{{ besoin.message|linebreaksbr }}</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <h2 class="h5 mb-3">Choisissez la date de votre don</h2>
+
+    <p class="text-secondary">
+      Votre demande sera envoyée au <b>{{ besoin.centre.nom }}</b>
+      ({{ besoin.centre.adresse }}, {{ besoin.centre.ville }}). Le centre fixera l’heure
+      et confirmera votre rendez-vous.
+    </p>
+
+    {% if groupe_inconnu %}
+    <div class="alert alert-info" role="status">
+      Votre groupe sanguin n’est pas renseigné : le centre le vérifiera lors de votre venue.
+    </div>
+    {% endif %}
+
+    {% if form.errors %}
+    <div class="alert alert-danger" role="alert">
+      <ul class="mb-0">
+        {% for champ in form %}{% for erreur in champ.errors %}<li>{{ erreur }}</li>{% endfor %}{% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <div class="mb-3 col-sm-6 px-0">
+        <label for="{{ form.date_souhaitee.id_for_label }}" class="form-label">
+          Date souhaitée <span class="text-danger" aria-hidden="true">*</span>
+        </label>
+        {{ form.date_souhaitee }}
+        {% if besoin.date_limite %}
+        <div class="form-text">Publication valable jusqu’au {{ besoin.date_limite|date:"d/m/Y" }}.</div>
+        {% endif %}
+      </div>
+      <div class="d-flex gap-2">
+        <button class="btn btn-primary" type="submit">
+          <i class="fas fa-droplet me-1" aria-hidden="true"></i>Envoyer ma demande
+        </button>
+        <a class="btn btn-outline-secondary" href="{% url 'donneur_accueil' %}">Annuler</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

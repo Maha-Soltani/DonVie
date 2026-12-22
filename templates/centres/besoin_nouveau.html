@@ -1,0 +1,55 @@
+{% extends "centres/base_centre.html" %}
+
+{% block contenu_centre %}
+
+<a href="{% url 'centre_besoins' %}" class="text-decoration-none">← Retour aux besoins en sang</a>
+<h1 class="h3 fw-bold mt-2 mb-4">Publier un besoin en sang</h1>
+
+<div class="col-lg-7">
+
+  {% if form.errors %}
+  <div class="alert alert-danger" role="alert">
+    <ul class="mb-0">
+      {% for erreur in form.non_field_errors %}<li>{{ erreur }}</li>{% endfor %}
+      {% for champ in form %}
+        {% for erreur in champ.errors %}<li><b>{{ champ.label }} :</b> {{ erreur }}</li>{% endfor %}
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  <form method="post" class="card card-body p-4">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label for="{{ form.titre.id_for_label }}" class="form-label">Titre <span class="text-danger" aria-hidden="true">*</span></label>
+      {{ form.titre }}
+    </div>
+    <div class="row g-3 mb-3">
+      <div class="col-sm-6">
+        <label for="{{ form.groupe_sanguin.id_for_label }}" class="form-label">Groupe sanguin recherché</label>
+        {{ form.groupe_sanguin }}
+      </div>
+      <div class="col-sm-6">
+        <label for="{{ form.urgence.id_for_label }}" class="form-label">Urgence <span class="text-danger" aria-hidden="true">*</span></label>
+        {{ form.urgence }}
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="{{ form.message.id_for_label }}" class="form-label">Message <span class="text-danger" aria-hidden="true">*</span></label>
+      {{ form.message }}
+      <div class="form-text">Expliquez le besoin et ce que les donneurs doivent faire (appeler, se présenter…).</div>
+    </div>
+    <div class="mb-3">
+      <label for="{{ form.date_limite.id_for_label }}" class="form-label">Valable jusqu’au</label>
+      {{ form.date_limite }}
+      <div class="form-text">Facultatif. Après cette date, la publication disparaît automatiquement.</div>
+    </div>
+    <p class="small text-secondary">La publication sera signée « {{ centre.nom }} ».</p>
+    <div class="d-flex gap-2">
+      <button class="btn btn-primary" type="submit">Publier</button>
+      <a class="btn btn-outline-secondary" href="{% url 'centre_besoins' %}">Annuler</a>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

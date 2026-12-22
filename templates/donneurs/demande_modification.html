@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{# Demande de modification : logos, Accueil et retour à l'espace donneur #}
+{% block menu_principal %}
+<div class="d-flex align-items-center gap-3 flex-wrap ms-auto">
+  <a class="nav-link" href="{% url 'donneur_rdv' %}">
+    <i class="fas fa-arrow-left me-1"></i>Mes RDVs
+  </a>
+  <form method="post" action="{% url 'deconnexion' %}">
+    {% csrf_token %}
+    <button class="btn login-btn" type="submit">Déconnexion</button>
+  </form>
+</div>
+{% endblock %}
+{% block barre_secondaire %}{% endblock %}
+
+{% block title %}Demande de modification – DonVie{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="col-lg-6 mx-auto">
+
+      <h1 class="h3 fw-bold mb-3">Demander la modification d’un rendez-vous</h1>
+
+      <div class="card mb-4">
+        <div class="card-body">
+          <p class="small text-secondary mb-1">Rendez-vous actuel</p>
+          <b>{{ rdv.date_heure|date:"l d/m/Y" }} à {{ rdv.date_heure|date:"H:i" }}</b><br>
+          {{ rdv.centre.nom }} – {{ rdv.centre.ville }}<br>
+          <small class="text-secondary">{{ rdv.centre.adresse }}</small>
+        </div>
+      </div>
+
+      {% if form.errors %}
+      <div class="alert alert-danger" role="alert">
+        <ul class="mb-0">
+          {% for champ in form %}
+            {% for erreur in champ.errors %}
+              <li><b>{{ champ.label }} :</b> {{ erreur }}</li>
+            {% endfor %}
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      <form method="post" class="card card-body p-4">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label for="nouvelle_date" class="form-label">Nouvelle date souhaitée *</label>
+          <input id="nouvelle_date" name="nouvelle_date" type="date"
+                 class="form-control" min="{{ demain|date:'Y-m-d' }}"
+                 value="{{ form.nouvelle_date.value|default:'' }}" required>
+        </div>
+        <div class="mb-3">
+          <label for="motif" class="form-label">Motif *</label>
+          <textarea id="motif" name="motif" rows="4" maxlength="500"
+                    class="form-control" required>{{ form.motif.value|default:'' }}</textarea>
+          <div class="form-text">500 caractères maximum.</div>
+        </div>
+        <p class="small text-secondary">
+          Le centre étudiera votre demande et fixera l’horaire. Votre rendez-vous
+          actuel reste valable tant qu’il n’a pas répondu.
+        </p>
+        <div class="d-flex gap-2">
+          <button class="btn btn-primary" type="submit">Envoyer la demande</button>
+          <a class="btn btn-outline-secondary" href="{% url 'donneur_rdv' %}">Annuler</a>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</section>
+{% endblock %}

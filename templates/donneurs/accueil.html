@@ -1,0 +1,43 @@
+{% extends "donneurs/base_donneur.html" %}
+
+{% block contenu_donneur %}
+
+<h1 class="h3 fw-bold mb-1">Bonjour {{ c.prenom }} </h1>
+<p class="text-secondary mb-4">Les centres de transfusion publient ici leurs besoins en sang.</p>
+
+<h2 class="h5 mb-1">Besoins en sang</h2>
+{% if c.groupe_sanguin %}
+<p class="small text-secondary mb-3">
+  Publications pour votre groupe sanguin ({{ c.groupe_sanguin }}) et pour tous les groupes.
+</p>
+{% else %}
+<p class="small text-secondary mb-3">
+  Votre groupe sanguin n’est pas renseigné : toutes les publications sont affichées.
+</p>
+{% endif %}
+
+{% for b in besoins %}
+  {% include "donneurs/_besoin.html" %}
+{% empty %}
+  <div class="card"><div class="card-body text-secondary">
+    {% if c.groupe_sanguin %}
+      Aucun besoin en sang ne concerne votre groupe ({{ c.groupe_sanguin }}) pour le moment. Merci pour votre engagement !
+    {% else %}
+      Aucun besoin en sang n’est publié pour le moment. Merci pour votre engagement !
+    {% endif %}
+  </div></div>
+{% endfor %}
+
+{% if besoins.has_other_pages %}
+<nav aria-label="Pages des publications" class="d-flex justify-content-between align-items-center mt-3">
+  {% if besoins.has_previous %}
+    <a class="btn btn-outline-primary btn-sm" href="?page={{ besoins.previous_page_number }}">‹ Plus récentes</a>
+  {% else %}<span></span>{% endif %}
+  <span class="small text-secondary">Page {{ besoins.number }} / {{ besoins.paginator.num_pages }}</span>
+  {% if besoins.has_next %}
+    <a class="btn btn-outline-primary btn-sm" href="?page={{ besoins.next_page_number }}">Plus anciennes ›</a>
+  {% else %}<span></span>{% endif %}
+</nav>
+{% endif %}
+
+{% endblock %}

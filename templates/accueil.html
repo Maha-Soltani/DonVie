@@ -1,0 +1,466 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- Bannière d'accueil -->
+<section class="hero">
+  
+    <div class="hero-content">
+        <h1>Un don de sang.<br>Des vies sauvées.</h1>
+        <p>Un simple geste peut offrir une seconde chance.</p>
+        <a class="btn btn-primary btn-lg" href="#candidater">Je veux donner</a>
+    </div>
+
+</section>
+
+<!-- Centres de transfusion -->
+<section id="centres" class="py-5">
+  <div class="container">
+    <h2 class="fw-bold mb-1">Centres</h2>
+    <p class="text-secondary mb-4">
+      Les centres de transfusion sanguine en Tunisie.
+    </p>
+
+    <div class="row g-3">
+      {% for c in centres_transfusion %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card centre-card h-100">
+          <div class="card-body d-flex flex-column">
+            {% if c.national %}
+            <span class="badge text-bg-primary align-self-start mb-2">Centre national</span>
+            {% else %}
+            <span class="badge text-bg-light align-self-start mb-2">Centre régional</span>
+            {% endif %}
+            <h3 class="h6 fw-bold">{{ c.nom }}</h3>
+            <p class="text-secondary small mb-3">{{ c.adresse }}</p>
+            <div class="d-flex flex-wrap gap-2 mt-auto">
+              <a class="btn btn-outline-primary btn-sm" href="{{ c.itineraire }}"
+                 target="_blank" rel="noopener noreferrer">Itinéraire</a>
+              <a class="btn btn-link btn-sm" href="{{ c.carte }}"
+                 target="_blank" rel="noopener noreferrer">Voir sur Google Maps</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+
+<!-- Questions fréquentes (réponses masquées au départ) -->
+<section id="faq" class="py-5">
+  <div class="container">
+    <h2 class="fw-bold mb-1">FAQ</h2>
+    <div class="accordion faq" id="questions">
+      <div class="accordion-item">
+        <h3 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#q0" aria-expanded="false" aria-controls="q0">
+            Comment ça marche ?
+          </button>
+        </h3>
+        <div id="q0" class="accordion-collapse collapse" data-bs-parent="#questions">
+          <div class="accordion-body">
+            <ol>
+              <li class="mb-2"><strong>Candidatez :</strong> remplissez le formulaire ci-dessous avec vos informations.</li>
+              <li class="mb-2"><strong>Validation :</strong> un administrateur étudie votre demande et l’accepte ou la refuse.</li>
+              <li class="mb-2"><strong>Votre compte :</strong> vos identifiants vous sont envoyés par SMS et par email.</li>
+              <li><strong>Rendez-vous :</strong> consultez votre RDV et demandez sa modification si besoin.</li>
+            </ol>
+            <a class="btn btn-primary btn-sm" href="#candidater">Je veux donner</a>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h3 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#q1" aria-expanded="false" aria-controls="q1">
+            Types de don
+          </button>
+        </h3>
+        <div id="q1" class="accordion-collapse collapse" data-bs-parent="#questions">
+          <div class="accordion-body">
+            <ul class="mb-0">
+              <li>Don de sang total</li>
+              <li>Don de plaquettes</li>
+              <li>Don de plasma</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h3 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#q2" aria-expanded="false" aria-controls="q2">
+            Qui peut donner son sang ?
+          </button>
+        </h3>
+        <div id="q2" class="accordion-collapse collapse" data-bs-parent="#questions">
+          <div class="accordion-body">
+            <h4 class="h6 fw-bold">Don de sang total</h4>
+            <p>Toute personne, âgée de 18 à 65 ans et pesant au moins 50 kg, reconnue médicalement apte au don par un médecin de la structure transfusionnelle. Un homme peut donner son sang au maximum cinq fois par an. Une femme peut donner son sang au maximum trois fois par an. L’intervalle minimum entre deux dons de sang total est de 8 semaines pour l’homme et 12 semaines pour la femme.</p>
+            <p>Les donneurs de groupe O sont particulièrement recherchés car leurs globules rouges sont compatibles avec un très grand nombre de patients.</p>
+
+            <h4 class="h6 fw-bold mt-4">Existe-t-il des contre-indications permanentes ou temporaires au don de sang ?</h4>
+            <p>Tout le monde ne peut pas donner son sang. L’entretien et l’examen médical pré don sont faits à la recherche de contre-indications qui peuvent être temporaires ou définitives :</p>
+            <ul>
+              <li>Infections par des virus : HIV, hépatite B et hépatite C, grippe etc.</li>
+              <li>Infections bactériennes : angine, gastroentérite, etc.</li>
+              <li>Traitements médicaux.</li>
+              <li>Maladies : anémie, hypertension artérielle, diabète, maladies cardiovasculaires, etc.</li>
+            </ul>
+
+            <h4 class="h6 fw-bold mt-4">Don de plaquettes</h4>
+            <p>Toute personne âgée entre 18 et 65 ans, pesant au moins 55 kg. Il faut respecter un intervalle d’au moins quatre semaines entre deux dons. Le nombre maximum de dons par an est de dix.</p>
+            <p>Des examens doivent être pratiqués avant le don : un examen sérologique à la recherche de marqueurs viraux (HIV, hépatite B et hépatite C) et de la syphilis, un groupage sanguin et une détermination du taux des plaquettes.</p>
+            <p>Le délai de rendu des résultats est de 24h (48h si le prélèvement est réalisé le samedi).</p>
+            <p>Une fois les examens favorables au don, un rendez-vous sera accordé au donneur.</p>
+            <p>La durée du prélèvement des plaquettes est de deux heures en moyenne.</p>
+
+            <h4 class="h6 fw-bold mt-4">Don de plasma</h4>
+            <p>Toute personne âgée entre 18 et 65 ans, pesant au moins 55 kg. Il faut respecter un intervalle d’au moins deux semaines entre deux dons. Le nombre maximum de dons par an est de vingt.</p>
+            <p>Des examens doivent être pratiqués avant le don : un examen sérologique à la recherche de marqueurs viraux (HIV, hépatite B et hépatite C) et de la syphilis, un groupage sanguin et une détermination du taux des plaquettes.</p>
+            <p>Le délai de rendu des résultats est de 24h (48h si le prélèvement est réalisé le samedi).</p>
+            <p>Une fois les examens favorables au don, un rendez-vous sera accordé au donneur.</p>
+            <p>La durée du prélèvement du plasma est d’une heure en moyenne.</p>
+            <p class="mb-0">Le dosage des taux de protéines sanguines doit se faire une fois par an chez les donneurs volontaires réguliers.</p>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h3 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#q3" aria-expanded="false" aria-controls="q3">
+            Que devient votre don ?
+          </button>
+        </h3>
+        <div id="q3" class="accordion-collapse collapse" data-bs-parent="#questions">
+          <div class="accordion-body">
+            <p>Le sang recueilli lors des dons n’est jamais transfusé directement au patient. Il est qualifié et préparé avant d’être distribué aux hôpitaux et aux cliniques. Il sera ensuite transfusé à des patients de façon anonyme.</p>
+            <ul class="mb-0">
+              <li class="mb-2"><strong>Le prélèvement :</strong> il est effectué par un(e) infirmier(e). Le sang du donneur est recueilli, à raison de 7 ml/kg de poids du donneur sans dépasser 450 ml. Des tubes échantillons seront prélevés pour effectuer des analyses.</li>
+              <li class="mb-2"><strong>La préparation :</strong> pendant que les échantillons sont analysés, les poches de sang sont acheminées sur un plateau technique, où sont préparés et transformés les produits sanguins labiles. Les composants du sang (globules rouges, plasma et plaquettes) destinés à être transfusés sont séparés par centrifugation.</li>
+              <li class="mb-2"><strong>La qualification :</strong> les échantillons prélevés chez le donneur sont analysés selon deux axes : l’immunohématologie, qui consiste à caractériser le sang et à déterminer notamment le groupe sanguin, et la sérologie, à la recherche de maladies ou d’agents transmissibles (VIH-SIDA, hépatite B, syphilis, hépatite C). Si les résultats présentent une anomalie, la poche de sang correspondante est bien évidemment écartée et le donneur est averti et suivi par une consultation spécialisée.</li>
+              <li><strong>La distribution :</strong> le produit sanguin, préparé et qualifié, est distribué aux hôpitaux et aux cliniques qui en font la demande. Les produits sanguins ont une durée de vie et des conditions de conservation différentes :
+                <ul class="mt-2">
+                  <li>5 jours pour les plaquettes en agitation à 20°C,</li>
+                  <li>35 à 42 jours à +4°C pour les globules rouges,</li>
+                  <li>1 à 2 ans pour le plasma congelé à -20 à -30°C.</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h3 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#q4" aria-expanded="false" aria-controls="q4">
+            Pourquoi donner son sang ?
+          </button>
+        </h3>
+        <div id="q4" class="accordion-collapse collapse" data-bs-parent="#questions">
+          <div class="accordion-body">
+            <p>Donner son sang, c’est sauver une vie. La transfusion sanguine est indispensable et vitale dans le traitement de nombreuses pathologies. Les raisons pour donner son sang sont nombreuses, tout comme les besoins, qui sont très diversifiés.</p>
+            <p>Donner son sang, c’est venir en aide :</p>
+            <ul class="mb-0">
+              <li>aux malades (cancer, leucémie, SIDA…) ;</li>
+              <li>aux opérés ;</li>
+              <li>aux grands brûlés ;</li>
+              <li>aux femmes enceintes en cas d’accouchements difficiles ;</li>
+              <li>aux hémophiles ;</li>
+              <li>aux accidentés de la route et des catastrophes naturelles (tremblement de terre, ouragans, typhons), catastrophes d’origine humaine (effondrement d’immeubles…), catastrophes technologiques (explosions, manutentions de substances chimiques, nucléaires…) ;</li>
+              <li>en cas de situations d’urgence (attentats, collision de trains, accidents d’avions…).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h3 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#q5" aria-expanded="false" aria-controls="q5">
+            Comment donner son sang ?
+          </button>
+        </h3>
+        <div id="q5" class="accordion-collapse collapse" data-bs-parent="#questions">
+          <div class="accordion-body">
+            <h4 class="h6 fw-bold">Don de sang total</h4>
+            <ul>
+              <li><strong>Principe :</strong> on prélève de 420 à 480 ml de sang, en fonction du poids du donneur.</li>
+              <li><strong>Durée :</strong> l’acte lui-même dure 8 à 10 minutes. Si l’on ajoute le temps de l’entretien pré don, puis le temps de repos et de collation qui suit le prélèvement, le don de sang prend environ 45 minutes.</li>
+              <li><strong>Fréquence :</strong> une femme peut donner son sang au maximum 3 fois par an, un homme 5 fois par an.</li>
+              <li><strong>Délai entre deux dons de sang :</strong> au moins 8 semaines pour l’homme et 12 semaines pour la femme.</li>
+            </ul>
+
+            <h4 class="h6 fw-bold mt-4">Don de plaquettes</h4>
+            <ul>
+              <li>Un premier contact avec le centre de transfusion, suite auquel un rendez-vous sera accordé.</li>
+              <li><strong>Principe :</strong> le volume prélevé ne dépasse pas 600 ml.</li>
+              <li><strong>Durée :</strong> l’acte lui-même dure 2 heures. Une visite pré don est nécessaire (un à deux jours avant le prélèvement).</li>
+              <li><strong>Fréquence :</strong> 10 fois par an.</li>
+              <li><strong>Délai entre deux dons de sang :</strong> au moins 4 semaines.</li>
+            </ul>
+
+            <h4 class="h6 fw-bold mt-4">Don de plasma</h4>
+            <ul class="mb-0">
+              <li>Un premier contact avec le centre de transfusion, suite auquel un rendez-vous sera accordé.</li>
+              <li><strong>Principe :</strong> le volume prélevé ne dépasse pas 600 ml.</li>
+              <li><strong>Durée :</strong> l’acte lui-même dure 1 heure. Une visite pré don est nécessaire (un à deux jours avant le prélèvement).</li>
+              <li><strong>Fréquence :</strong> 20 fois par an.</li>
+              <li><strong>Délai entre deux dons de sang :</strong> au moins 2 semaines.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h3 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#q6" aria-expanded="false" aria-controls="q6">
+            Où donner son sang ?
+          </button>
+        </h3>
+        <div id="q6" class="accordion-collapse collapse" data-bs-parent="#questions">
+          <div class="accordion-body">
+            <p>Le don se fait dans un centre de transfusion sanguine. Retrouvez la liste des centres, avec leur adresse et l’itinéraire pour s’y rendre.</p>
+            <a class="btn btn-primary btn-sm" href="#centres">Voir les centres</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Galerie : une photo à la fois -->
+<section id="galerie" class="py-5">
+  <div class="container">
+    <h2 class="fw-bold mb-1">Galerie</h2>
+    <p class="text-secondary mb-4">Découvrez nos photos.</p>
+
+    {% if galerie %}
+    <div class="galerie-cadre mx-auto">
+        <div id="galerieCarousel" class="carousel slide" data-bs-ride="carousel"
+          data-bs-interval="2500" data-bs-touch="true">        <div class="carousel-inner">
+          {% for p in galerie %}
+          <div class="carousel-item {% if forloop.first %}active{% endif %}">
+            <figure class="mb-0">
+              <div class="galerie-photo">
+                <img src="{% static p.fichier %}" alt="{{ p.libelle }}" draggable="false">
+              </div>
+              <figcaption class="galerie-legende">{{ p.libelle }}</figcaption>
+            </figure>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center mt-3">
+        <button type="button" class="btn btn-outline-primary" data-bs-target="#galerieCarousel"
+                data-bs-slide="prev">‹ Précédente</button>
+        <span id="galerie-compteur" class="text-secondary small" aria-live="polite"
+              data-total="{{ galerie|length }}">1 / {{ galerie|length }}</span>
+        <button type="button" class="btn btn-outline-primary" data-bs-target="#galerieCarousel"
+                data-bs-slide="next">Suivante ›</button>
+      </div>
+    </div>
+    {% else %}
+    <p class="text-secondary mb-0">Les photos seront bientôt disponibles.</p>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Formulaire « Candidater » -->
+<section id="candidater" class="py-5 bg-light">
+  <div class="container">
+    <div class="col-lg-9 mx-auto">
+      <h2 class="fw-bold">Candidater pour donner son sang</h2>
+      <p class="text-secondary mb-4">
+        Les champs marqués d’un <span class="text-danger" aria-hidden="true">*</span> sont obligatoires. Vos données de santé
+        restent confidentielles.
+      </p>
+
+      <form id="form" method="post" enctype="multipart/form-data"
+      action="{% url 'accueil' %}#candidater" class="card card-body p-4" novalidate>
+  {% csrf_token %}
+
+  <!-- Erreurs renvoyées par le serveur (validation côté Django) -->
+  {% if form.errors %}
+  <div class="alert alert-danger" role="alert">
+    <strong>Votre candidature n’a pas pu être enregistrée :</strong>
+    <ul class="mb-0">
+      {% for erreur in form.non_field_errors %}<li>{{ erreur }}</li>{% endfor %}
+      {% for champ in form %}
+        {% for erreur in champ.errors %}
+          <li><b>{{ champ.label }} :</b> {{ erreur }}</li>
+        {% endfor %}
+      {% endfor %}
+    </ul>
+    <small>Les cartes CIN doivent être sélectionnées à nouveau.</small>
+  </div>
+  {% endif %}
+
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label for="nom" class="form-label">Nom <span class="text-danger" aria-hidden="true">*</span></label>
+      <input id="nom" name="nom" class="form-control"
+             value="{{ form.nom.value|default:'' }}" required>
+    </div>
+    <div class="col-md-6">
+      <label for="prenom" class="form-label">Prénom <span class="text-danger" aria-hidden="true">*</span></label>
+      <input id="prenom" name="prenom" class="form-control"
+             value="{{ form.prenom.value|default:'' }}" required>
+    </div>
+    <div class="col-md-4">
+      <label for="naiss" class="form-label">Date de naissance <span class="text-danger" aria-hidden="true">*</span></label>
+      <input id="naiss" name="date_naissance" type="date" class="form-control"
+             value="{{ form.date_naissance.value|default:'' }}" required>
+    </div>
+    <div class="col-md-4">
+      <label for="sexe" class="form-label">Sexe <span class="text-danger" aria-hidden="true">*</span></label>
+      <select id="sexe" name="sexe" class="form-select" required>
+        <option value="">Choisir…</option>
+        {% for valeur, libelle in sexes %}
+          <option value="{{ valeur }}"
+            {% if form.sexe.value == valeur %}selected{% endif %}>{{ libelle }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-4">
+      <label for="cin" class="form-label">N° de CIN <span class="text-danger" aria-hidden="true">*</span></label>
+      <input id="cin" name="cin" class="form-control" inputmode="numeric"
+             maxlength="8" placeholder="8 chiffres"
+             value="{{ form.cin.value|default:'' }}" required>
+    </div>
+    <div class="col-md-4">
+      <label for="tel" class="form-label">Téléphone <span class="text-danger" aria-hidden="true">*</span></label>
+      <input id="tel" name="telephone" type="tel" class="form-control"
+             placeholder="+216 …"
+             value="{{ form.telephone.value|default:'' }}" required>
+    </div>
+    <div class="col-md-4">
+      <label for="mail" class="form-label">Email <span class="text-danger" aria-hidden="true">*</span></label>
+      <input id="mail" name="email" type="email" class="form-control"
+             value="{{ form.email.value|default:'' }}" required>
+    </div>
+    <div class="col-md-4">
+      <label for="ville" class="form-label">Ville <span class="text-danger" aria-hidden="true">*</span></label>
+      <input id="ville" name="ville" class="form-control"
+             value="{{ form.ville.value|default:'' }}" required>
+    </div>
+    <div class="col-md-6">
+      <label for="gs" class="form-label">Groupe sanguin</label>
+      <select id="gs" name="groupe_sanguin" class="form-select">
+        <option value="">Je ne sais pas</option>
+        {% for valeur, libelle in groupes %}
+          <option value="{{ valeur }}"
+            {% if form.groupe_sanguin.value == valeur %}selected{% endif %}>{{ libelle }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-6">
+      <label for="poids" class="form-label">Poids (kg) <span class="text-danger" aria-hidden="true">*</span></label>
+      <input id="poids" name="poids" type="number" min="30" max="200"
+             class="form-control" value="{{ form.poids.value|default:'' }}" required>
+    </div>
+    <div class="col-md-6">
+      <label for="cin_recto" class="form-label">Carte CIN – recto <span class="text-danger" aria-hidden="true">*</span></label>
+      <input id="cin_recto" name="cin_recto" type="file" class="form-control"
+             accept="image/jpeg,image/png" required>
+      <div class="form-text">Photo ou scan lisible. JPG ou PNG, 5 Mo maximum.</div>
+    </div>
+    <div class="col-md-6">
+      <label for="cin_verso" class="form-label">Carte CIN – verso <span class="text-danger" aria-hidden="true">*</span></label>
+      <input id="cin_verso" name="cin_verso" type="file" class="form-control"
+             accept="image/jpeg,image/png" required>
+      <div class="form-text">Photo ou scan lisible. JPG ou PNG, 5 Mo maximum.</div>
+    </div>
+    <div class="col-12">
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="sante" name="sante"
+               {% if form.sante.value %}checked{% endif %}>
+        <label class="form-check-label" for="sante">
+          Je n’ai pas de maladie chronique grave ni de traitement en cours
+          qui contre-indique le don.
+        </label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="consent" name="consentement"
+               {% if form.consentement.value %}checked{% endif %}>
+        <label class="form-check-label" for="consent">
+          J’accepte que mes informations soient traitées pour étudier
+          ma candidature. <span class="text-danger" aria-hidden="true">*</span>
+        </label>
+      </div>
+    </div>
+    <div class="col-12">
+      <p class="text-danger small mb-2" id="err" role="alert"></p>
+      <button class="btn btn-primary" type="submit">Envoyer ma candidature</button>
+    </div>
+  </div>
+</form>
+
+    </div>
+  </div>
+
+<!-- Message flottant : déclaration de santé -->
+<div class="modal fade" id="modalSante" tabindex="-1" aria-labelledby="modalSanteTitre" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalSanteTitre">⚠️ Pourquoi c’est important</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+      </div>
+      <div class="modal-body">
+        <p>Vous déclarez ne pas avoir de maladie chronique grave ni de traitement en cours
+           qui contre-indique le don. Cette déclaration protège votre santé et celle des patients.</p>
+        <h6 class="fw-bold">Pour vous</h6>
+        <p>Un don prélève environ 450 ml de sang. Avec une maladie chronique (anémie, hypertension,
+           diabète, maladie cardiovasculaire…), il peut aggraver votre état ou provoquer un malaise,
+           une chute de tension ou un évanouissement.</p>
+        <h6 class="fw-bold">Pour les patients</h6>
+        <p>Le sang est transfusé à des personnes fragiles (cancer, grands brûlés, opérés…).
+           Certaines maladies et certains traitements peuvent rendre un don dangereux pour le receveur.</p>
+        <p class="mb-0">Un médecin vous examinera avant le don, mais votre sincérité est la première
+           protection. En cas de doute, demandez conseil à votre médecin avant de candidater.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" id="sante-decocher" data-bs-dismiss="modal">Décocher la case</button>
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">J’ai compris</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Message flottant : confirmation avant l'envoi -->
+<div class="modal fade" id="modalConfirmation" tabindex="-1" aria-labelledby="modalConfirmationTitre" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalConfirmationTitre">Ces informations sont-elles vraies ?</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+      </div>
+      <div class="modal-body">
+        <p class="text-secondary">Vérifiez vos informations avant l’envoi. En confirmant, vous
+           certifiez qu’elles sont exactes.</p>
+        <dl class="row recap mb-0" id="recap"></dl>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Non, je modifie</button>
+        <button type="button" class="btn btn-primary" id="btn-confirmer">Oui, envoyer ma candidature</button>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/candidature.js' %}?v=2" defer></script>
+<script src="{% static 'js/galerie.js' %}" defer></script>
+<script src="{% static 'js/recherche.js' %}?v=3" defer></script>
+{% endblock %}

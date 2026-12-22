@@ -1,0 +1,18 @@
+{% extends "admin/change_form.html" %}
+
+{% block submit_buttons_bottom %}
+<div class="submit-row decisions">
+  {% if peut_decider %}
+    <input type="submit" name="_accepter" value="✔ Accepter la candidature" class="default">
+    <input type="submit" name="_refuser" value="✖ Refuser la candidature" class="bouton-refus"
+           onclick="return confirm('Refuser cette candidature ?');">
+    <p class="aide">Vous pouvez saisir un motif de refus ci-dessus avant de refuser.</p>
+  {% endif %}
+  {% if peut_envoyer %}
+    <input type="submit" name="_envoyer" class="default"
+           value="{% if compte_existe %}↻ Renvoyer les identifiants (nouveau mot de passe){% else %}✉ Créer le compte et envoyer les identifiants{% endif %}"
+           {% if compte_existe %}onclick="return confirm('Un nouveau mot de passe temporaire sera généré et envoyé. Continuer ?');"{% endif %}>
+  {% endif %}
+</div>
+{{ block.super }}
+{% endblock %}

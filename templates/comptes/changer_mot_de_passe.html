@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{# Changement de mot de passe : l'en-tête ne garde que les logos et la déconnexion #}
+{% block menu_principal %}
+<form class="ms-auto" method="post" action="{% url 'deconnexion' %}">
+  {% csrf_token %}
+  <button class="btn login-btn" type="submit">Déconnexion</button>
+</form>
+{% endblock %}
+{% block barre_secondaire %}{% endblock %}
+
+{% block title %}Changer le mot de passe – DonVie{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="col-md-10 col-lg-5 mx-auto">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h1 class="h4 fw-bold mb-1">Changer votre mot de passe</h1>
+          {% if request.user.donneur.mot_de_passe_temporaire %}
+          <p class="text-secondary">
+            Votre mot de passe est temporaire. Pour votre sécurité, choisissez-en
+            un nouveau avant de continuer.
+          </p>
+          {% endif %}
+
+          {% if form.errors %}
+          <div class="alert alert-danger" role="alert">
+            <ul class="mb-0">
+              {% for champ in form %}
+                {% for erreur in champ.errors %}
+                  <li><b>{{ champ.label }} :</b> {{ erreur }}</li>
+                {% endfor %}
+              {% endfor %}
+              {% for erreur in form.non_field_errors %}<li>{{ erreur }}</li>{% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+
+          <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label for="id_old_password" class="form-label">Mot de passe actuel</label>
+              <input id="id_old_password" name="old_password" type="password"
+                     class="form-control" autocomplete="current-password" autofocus required>
+            </div>
+            <div class="mb-3">
+              <label for="id_new_password1" class="form-label">Nouveau mot de passe</label>
+              <input id="id_new_password1" name="new_password1" type="password"
+                     class="form-control" autocomplete="new-password" required>
+              <div class="form-text">{{ form.new_password1.help_text|safe }}</div>
+            </div>
+            <div class="mb-3">
+              <label for="id_new_password2" class="form-label">Confirmer le nouveau mot de passe</label>
+              <input id="id_new_password2" name="new_password2" type="password"
+                     class="form-control" autocomplete="new-password" required>
+            </div>
+            <button class="btn btn-primary w-100" type="submit">Enregistrer</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

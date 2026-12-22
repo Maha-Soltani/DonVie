@@ -1,0 +1,44 @@
+<div class="border rounded p-3 mb-3">
+  <div class="d-flex justify-content-between flex-wrap gap-2">
+    <div>
+      <b>{{ r.date_heure|date:"l d/m/Y" }} à {{ r.date_heure|date:"H:i" }}</b><br>
+      {{ r.centre.nom }} – {{ r.centre.ville }}<br>
+      <small class="text-secondary">{{ r.centre.adresse }}</small>
+    </div>
+    <div class="d-flex flex-column align-items-end gap-2">
+      {% if r.statut == 'planifie' %}<span class="badge text-bg-primary">{{ r.get_statut_display }}</span>
+      {% elif r.statut == 'effectue' %}<span class="badge text-bg-success">{{ r.get_statut_display }}</span>
+      {% else %}<span class="badge text-bg-secondary">{{ r.get_statut_display }}</span>{% endif %}
+
+      {% if r.modifiable %}
+        <a class="btn btn-outline-primary btn-sm" href="{% url 'donneur_demande' r.pk %}">
+          <i class="fas fa-pen me-1" aria-hidden="true"></i>Modifier
+        </a>
+      {% elif r.demande_en_attente %}
+        <span class="btn btn-outline-secondary btn-sm disabled" aria-disabled="true">Modification demandée</span>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if r.modifiable and r.passe %}
+    <p class="small text-secondary mt-3 mb-0">
+      Ce rendez-vous est passé et n’a pas été clôturé par le centre :
+      vous pouvez demander une nouvelle date avec « Modifier ».
+    </p>
+  {% endif %}
+
+  {% with attente=r.demande_en_attente derniere=r.derniere_demande %}
+    {% if attente %}
+      <div class="alert alert-warning py-2 mt-3 mb-0">
+        Demande de modification en attente : nouvelle date souhaitée le
+        <b>{{ attente.nouvelle_date|date:"d/m/Y" }}</b>.
+      </div>
+    {% elif derniere %}
+      <p class="small mt-3 mb-0 text-secondary">
+        Dernière demande ({{ derniere.nouvelle_date|date:"d/m/Y" }}) :
+        <b>{{ derniere.get_statut_display }}</b>
+        {% if derniere.reponse %}– {{ derniere.reponse }}{% endif %}
+      </p>
+    {% endif %}
+  {% endwith %}
+</div>

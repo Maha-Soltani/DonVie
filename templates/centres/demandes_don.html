@@ -1,0 +1,51 @@
+{% extends "centres/base_centre.html" %}
+
+{% block contenu_centre %}
+
+<h1 class="h3 fw-bold mb-2">Demandes de don</h1>
+<p class="text-secondary">Les donneurs proposent une date après avoir répondu à l’une de vos publications.</p>
+
+<h2 class="h5 mb-3">À traiter ({{ en_attente|length }})</h2>
+{% for d in en_attente %}
+<div class="card mb-3">
+  <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div>
+      <div class="fw-bold">{{ d.donneur.candidature.prenom }} {{ d.donneur.candidature.nom }}
+        <span class="badge text-bg-light border ms-1">{{ d.donneur.candidature.groupe_sanguin|default:"Groupe non renseigné" }}</span>
+      </div>
+      <div>Souhaite donner le <b>{{ d.date_souhaitee|date:"l d/m/Y" }}</b></div>
+      <div class="small text-secondary">
+        Demande du {{ d.date_demande|date:"d/m/Y à H:i" }}
+        {% if d.besoin %}· en réponse à « {{ d.besoin.titre }} »{% endif %}
+      </div>
+    </div>
+    <a class="btn btn-primary" href="{% url 'centre_demande_don' d.pk %}">Traiter</a>
+  </div>
+</div>
+{% empty %}
+<div class="card mb-4"><div class="card-body text-secondary">Aucune demande en attente.</div></div>
+{% endfor %}
+
+{% if traitees %}
+<h2 class="h5 mt-4 mb-3">Dernières demandes traitées</h2>
+{% for d in traitees %}
+<div class="card mb-2">
+  <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <div>
+      <b>{{ d.donneur.candidature.prenom }} {{ d.donneur.candidature.nom }}</b>
+      · {{ d.date_souhaitee|date:"d/m/Y" }}
+      {% if d.statut == 'acceptee' and d.rendez_vous %}
+        <span class="small text-secondary">→ rendez-vous le {{ d.rendez_vous.date_heure|date:"d/m/Y à H:i" }}</span>
+      {% elif d.statut == 'refusee' and d.reponse %}
+        <span class="small text-secondary">→ {{ d.reponse }}</span>
+      {% endif %}
+    </div>
+    {% if d.statut == 'acceptee' %}<span class="badge text-bg-success">Acceptée</span>
+    {% elif d.statut == 'refusee' %}<span class="badge text-bg-danger">Refusée</span>
+    {% else %}<span class="badge text-bg-secondary">Annulée par le donneur</span>{% endif %}
+  </div>
+</div>
+{% endfor %}
+{% endif %}
+
+{% endblock %}

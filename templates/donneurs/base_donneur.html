@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{# Espace donneur : logos et déconnexion en haut, menu vertical à gauche #}
+{% block menu_principal %}
+<div class="d-flex align-items-center gap-3 flex-wrap ms-auto">
+  <form method="post" action="{% url 'deconnexion' %}">
+    {% csrf_token %}
+    <button class="btn login-btn" type="submit">Déconnexion</button>
+  </form>
+</div>
+{% endblock %}
+{% block barre_secondaire %}{% endblock %}
+
+{% block title %}Mon espace donneur – DonVie{% endblock %}
+
+{% block content %}
+<section class="py-4">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- Panneau vertical à gauche -->
+      <div class="col-lg-3">
+        <aside class="donneur-menu card">
+          <div class="card-body">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="donneur-avatar" aria-hidden="true">{{ initiales }}</div>
+              <div class="min-w-0">
+                <div class="fw-bold text-truncate">{{ c.prenom }} {{ c.nom }}</div>
+                <div class="small text-secondary">
+                  Groupe {{ c.groupe_sanguin|default:"non renseigné" }}
+                </div>
+              </div>
+            </div>
+
+            <nav class="nav nav-pills flex-row flex-lg-column gap-1" aria-label="Espace donneur">
+              <a class="nav-link {% if page == 'accueil' %}active{% endif %}"
+                 href="{% url 'donneur_accueil' %}"
+                 {% if page == 'accueil' %}aria-current="page"{% endif %}>
+                <i class="fas fa-house" aria-hidden="true"></i><span>Accueil</span>
+              </a>
+              <a class="nav-link {% if page == 'profil' %}active{% endif %}"
+                 href="{% url 'donneur_profil' %}"
+                 {% if page == 'profil' %}aria-current="page"{% endif %}>
+                <i class="fas fa-user" aria-hidden="true"></i><span>Mon profil</span>
+              </a>
+              <a class="nav-link {% if page == 'rdv' %}active{% endif %}"
+                 href="{% url 'donneur_rdv' %}"
+                 {% if page == 'rdv' %}aria-current="page"{% endif %}>
+                <i class="fas fa-calendar-check" aria-hidden="true"></i><span>Mes RDVs</span>
+                {% if nb_a_venir %}<span class="badge rounded-pill text-bg-light ms-auto">{{ nb_a_venir }}</span>{% endif %}
+              </a>
+              <a class="nav-link {% if page == 'stats' %}active{% endif %}"
+                 href="{% url 'donneur_stats' %}"
+                 {% if page == 'stats' %}aria-current="page"{% endif %}>
+                <i class="fas fa-chart-column" aria-hidden="true"></i><span>Statistiques</span>
+              </a>
+            </nav>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Contenu à droite -->
+      <div class="col-lg-9">
+        {% block contenu_donneur %}{% endblock %}
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock %}

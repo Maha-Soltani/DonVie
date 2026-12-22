@@ -1,0 +1,86 @@
+{% extends "donneurs/base_donneur.html" %}
+
+{% block contenu_donneur %}
+<h1 class="h3 fw-bold mb-4">Mes statistiques</h1>
+
+<!-- Chiffres clés -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-xl-3">
+    <div class="card h-100 text-center"><div class="card-body">
+      <div class="display-6 fw-bold">{{ nb_dons }}</div>
+      <div class="text-secondary">Don{{ nb_dons|pluralize }} effectué{{ nb_dons|pluralize }}</div>
+    </div></div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="card h-100 text-center"><div class="card-body">
+      <div class="display-6 fw-bold">{{ nb_a_venir_total }}</div>
+      <div class="text-secondary">Rendez-vous à venir</div>
+    </div></div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="card h-100 text-center"><div class="card-body">
+      <div class="display-6 fw-bold">{{ nb_demandes }}</div>
+      <div class="text-secondary">Demande{{ nb_demandes|pluralize }} de don</div>
+    </div></div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="card h-100 text-center"><div class="card-body">
+      <div class="fs-4 fw-bold">{{ membre_depuis|date:"d/m/Y" }}</div>
+      <div class="text-secondary">Membre depuis</div>
+    </div></div>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <!-- Prochain don -->
+  <div class="col-lg-6">
+    <div class="card h-100"><div class="card-body">
+      <h2 class="h5 mb-3">Mon prochain don</h2>
+      {% if peut_donner %}
+        <p class="mb-2"><span class="badge text-bg-success">Vous pouvez donner</span></p>
+        {% if dernier_don %}
+          <p class="mb-0 text-secondary">Votre dernier don date du {{ dernier_don|date:"d/m/Y" }} :
+            le délai entre deux dons est respecté.</p>
+        {% else %}
+          <p class="mb-0 text-secondary">Vous n’avez pas encore donné : demandez un rendez-vous depuis les publications de l’accueil.</p>
+        {% endif %}
+      {% else %}
+        <p class="mb-2"><span class="badge text-bg-warning">Pas encore</span></p>
+        <p class="mb-0">Dernier don le {{ dernier_don|date:"d/m/Y" }}. Prochain don possible à partir du
+          <b>{{ prochain_don|date:"l d/m/Y" }}</b>.</p>
+      {% endif %}
+    </div></div>
+  </div>
+
+  <!-- Besoins en sang -->
+  <div class="col-lg-6">
+    <div class="card h-100"><div class="card-body">
+      <h2 class="h5 mb-3">Besoins en sang en ce moment</h2>
+      <p class="mb-1"><b>{{ nb_besoins }}</b> publication{{ nb_besoins|pluralize }} en cours
+        {% if c.groupe_sanguin %}pour votre groupe ({{ c.groupe_sanguin }}) et tous les groupes{% endif %}.</p>
+      {% if not c.groupe_sanguin %}
+        <p class="mb-3 text-secondary">Votre groupe sanguin n’est pas renseigné : toutes les publications sont comptées.</p>
+      {% else %}
+        <div class="mb-3"></div>
+      {% endif %}
+      <a class="btn btn-outline-primary btn-sm" href="{% url 'donneur_accueil' %}">Voir les publications</a>
+    </div></div>
+  </div>
+</div>
+
+<!-- Demandes de don -->
+<div class="card"><div class="card-body">
+  <h2 class="h5 mb-3">Mes demandes de don</h2>
+  {% if nb_demandes %}
+  <ul class="list-unstyled mb-0">
+    <li class="d-flex justify-content-between py-1"><span>En attente</span><span class="badge text-bg-warning">{{ demandes.en_attente }}</span></li>
+    <li class="d-flex justify-content-between py-1"><span>Acceptées</span><span class="badge text-bg-success">{{ demandes.acceptee }}</span></li>
+    <li class="d-flex justify-content-between py-1"><span>Refusées</span><span class="badge text-bg-danger">{{ demandes.refusee }}</span></li>
+    <li class="d-flex justify-content-between py-1"><span>Annulées</span><span class="badge text-bg-secondary">{{ demandes.annulee }}</span></li>
+  </ul>
+  {% else %}
+  <p class="text-secondary mb-0">Vous n’avez pas encore envoyé de demande de don.</p>
+  {% endif %}
+  {% if nb_annules %}<p class="small text-secondary mt-3 mb-0">{{ nb_annules }} rendez-vous annulé{{ nb_annules|pluralize }}.</p>{% endif %}
+</div></div>
+{% endblock %}

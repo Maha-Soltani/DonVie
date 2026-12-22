@@ -1,0 +1,40 @@
+<article class="besoin besoin-{{ b.urgence }} card mb-3">
+  <div class="card-body d-flex flex-wrap align-items-center gap-3">
+
+    <div class="besoin-groupe {% if not b.groupe_sanguin %}besoin-groupe-tous{% endif %}"
+         title="{{ b.groupe_sanguin|default:'Tous les groupes' }}">
+      {{ b.groupe_sanguin|default:"Tous" }}
+    </div>
+
+    <div class="besoin-contenu" style="flex: 1 1 16rem; min-width: 0;">
+      <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+        {% if b.urgence == 'critique' %}<span class="badge text-bg-danger">Besoin critique</span>
+        {% elif b.urgence == 'urgente' %}<span class="badge text-bg-warning">Urgent</span>
+        {% else %}<span class="badge text-bg-secondary">Besoin</span>{% endif %}
+        {% if b.est_concerne %}<span class="badge text-bg-success">Votre groupe est concerné</span>{% endif %}
+      </div>
+      <h2 class="h5 mb-2">{{ b.titre }}</h2>
+      <p class="mb-3">{{ b.message|linebreaksbr }}</p>
+      <div class="small text-secondary">
+        <i class="fas fa-location-dot me-1" aria-hidden="true"></i>{{ b.centre.nom }} – {{ b.centre.ville }}
+        <span class="mx-1">·</span>
+        publié il y a {{ b.date_publication|timesince }}
+        {% if b.date_limite %}<span class="mx-1">·</span>jusqu’au {{ b.date_limite|date:"d/m/Y" }}{% endif %}
+      </div>
+    </div>
+
+    <!-- Bouton à droite de la publication -->
+    <div class="besoin-action ms-auto" style="flex: 0 0 10.5rem; margin-right: 1rem;">
+      {% if b.deja_demande %}
+        <span class="btn btn-outline-secondary disabled w-100" aria-disabled="true">
+          <i class="fas fa-check me-1" aria-hidden="true"></i>Demande envoyée
+        </span>
+      {% else %}
+        <a class="btn btn-primary w-100" href="{% url 'donneur_donner' b.pk %}">
+          <i class="fas fa-droplet me-1" aria-hidden="true"></i>Donner
+        </a>
+      {% endif %}
+    </div>
+
+  </div>
+</article>

@@ -1,0 +1,62 @@
+{% extends "donneurs/base_donneur.html" %}
+
+{% block contenu_donneur %}
+<h1 class="h3 fw-bold mb-4">Mes rendez-vous</h1>
+
+{% if demandes_don %}
+<div class="card mb-4">
+  <div class="card-body">
+    <h2 class="h5 mb-3">Mes demandes de don</h2>
+    {% for d in demandes_don %}
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 {% if not forloop.last %}border-bottom pb-3 mb-3{% endif %}">
+      <div>
+        <div class="fw-bold">{{ d.centre.nom }} – le {{ d.date_souhaitee|date:"d/m/Y" }}</div>
+        <div class="small text-secondary">
+          Demande envoyée le {{ d.date_demande|date:"d/m/Y" }}
+          {% if d.besoin %}· « {{ d.besoin.titre }} »{% endif %}
+        </div>
+        {% if d.statut == 'acceptee' and d.rendez_vous %}
+          <div class="small mt-1">Rendez-vous confirmé le <b>{{ d.rendez_vous.date_heure|date:"l d/m/Y à H:i" }}</b>.</div>
+        {% elif d.statut == 'refusee' and d.reponse %}
+          <div class="small mt-1">Motif : {{ d.reponse }}</div>
+        {% endif %}
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        {% if d.statut == 'en_attente' %}<span class="badge text-bg-warning">En attente</span>
+        {% elif d.statut == 'acceptee' %}<span class="badge text-bg-success">Acceptée</span>
+        {% elif d.statut == 'refusee' %}<span class="badge text-bg-danger">Refusée</span>
+        {% else %}<span class="badge text-bg-secondary">Annulée</span>{% endif %}
+        {% if d.statut == 'en_attente' %}
+        <form method="post" action="{% url 'donneur_demande_don_annuler' d.pk %}"
+              onsubmit="return confirm('Annuler cette demande de don ?');">
+          {% csrf_token %}
+          <button class="btn btn-sm btn-outline-secondary" type="submit">Annuler</button>
+        </form>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<div class="card">
+  <div class="card-body">
+    {% for r in a_venir %}
+      {% include "donneurs/_rendez_vous.html" %}
+    {% empty %}
+      <p class="text-secondary">
+        Aucun rendez-vous à venir. Le centre de transfusion vous
+        contactera pour fixer votre prochain don.
+      </p>
+    {% endfor %}
+
+    {% if historique %}
+      <h2 class="h6 text-secondary mt-4">Historique</h2>
+      {% for r in historique %}
+        {% include "donneurs/_rendez_vous.html" %}
+      {% endfor %}
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

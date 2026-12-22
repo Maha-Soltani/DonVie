@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{# Espace centre : en-tête réduit aux logos, avec la déconnexion #}
+{% block menu_principal %}
+<div class="d-flex align-items-center gap-3 flex-wrap ms-auto">
+  <form method="post" action="{% url 'deconnexion' %}">
+    {% csrf_token %}
+    <button class="btn login-btn" type="submit">Déconnexion</button>
+  </form>
+</div>
+{% endblock %}
+{% block barre_secondaire %}{% endblock %}
+
+{% block title %}Espace centre – DonVie{% endblock %}
+
+{% block content %}
+
+<!-- Barre de l'espace centre -->
+<section class="py-3 bg-light border-bottom">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <div>
+      <span class="badge text-bg-dark me-2">Espace centre</span>
+      <span class="text-secondary">{{ centre.nom }} – <b>{{ request.user.get_username }}</b></span>
+    </div>
+    {% with page=request.resolver_match.url_name %}
+    <nav class="d-flex flex-wrap gap-2" aria-label="Espace centre">
+      <a class="btn btn-outline-primary btn-sm {% if page == 'centre_tableau' %}active{% endif %}"
+         href="{% url 'centre_tableau' %}"
+         {% if page == 'centre_tableau' %}aria-current="page"{% endif %}>Tableau de bord</a>
+      <a class="btn btn-outline-primary btn-sm {% if page == 'centre_rdv' or page == 'centre_rdv_nouveau' or page == 'centre_demande' %}active{% endif %}"
+         href="{% url 'centre_rdv' %}"
+         {% if page == 'centre_rdv' or page == 'centre_rdv_nouveau' or page == 'centre_demande' %}aria-current="page"{% endif %}>Rendez-vous</a>
+      <a class="btn btn-outline-primary btn-sm {% if page == 'centre_besoins' or page == 'centre_besoin_nouveau' %}active{% endif %}"
+         href="{% url 'centre_besoins' %}"
+         {% if page == 'centre_besoins' or page == 'centre_besoin_nouveau' %}aria-current="page"{% endif %}>Besoins en sang</a>
+      <a class="btn btn-outline-primary btn-sm {% if page == 'centre_demandes_don' or page == 'centre_demande_don' %}active{% endif %}"
+         href="{% url 'centre_demandes_don' %}"
+         {% if page == 'centre_demandes_don' or page == 'centre_demande_don' %}aria-current="page"{% endif %}>Demandes de don</a>
+    </nav>
+    {% endwith %}
+  </div>
+</section>
+
+<section class="py-4">
+  <div class="container">
+    {% block contenu_centre %}{% endblock %}
+  </div>
+</section>
+
+{% endblock %}

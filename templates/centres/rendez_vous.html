@@ -1,0 +1,62 @@
+{% extends "centres/base_centre.html" %}
+
+{% block contenu_centre %}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h3 fw-bold mb-0">Rendez-vous</h1>
+  <a class="btn btn-primary" href="{% url 'centre_rdv_nouveau' %}">+ Nouveau rendez-vous</a>
+</div>
+
+<ul class="nav nav-pills mb-3">
+  <li class="nav-item"><a class="nav-link {% if filtre == 'a_venir' %}active{% endif %}" href="?filtre=a_venir">À venir</a></li>
+  <li class="nav-item"><a class="nav-link {% if filtre == 'passes' %}active{% endif %}" href="?filtre=passes">Passés</a></li>
+  <li class="nav-item"><a class="nav-link {% if filtre == 'tous' %}active{% endif %}" href="?filtre=tous">Tous</a></li>
+</ul>
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr><th>Date et heure</th><th>Donneur</th><th>Groupe</th><th>Téléphone</th><th>Statut</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for r in rdvs %}
+        <tr>
+          <td>{{ r.date_heure|date:"d/m/Y H:i" }}</td>
+          <td>{{ r.donneur }}</td>
+          <td>{{ r.donneur.candidature.groupe_sanguin|default:"—" }}</td>
+          <td>{{ r.donneur.candidature.telephone }}</td>
+          <td>
+            {% if r.statut == 'planifie' %}<span class="badge text-bg-primary">{{ r.get_statut_display }}</span>
+            {% elif r.statut == 'effectue' %}<span class="badge text-bg-success">{{ r.get_statut_display }}</span>
+            {% else %}<span class="badge text-bg-secondary">{{ r.get_statut_display }}</span>{% endif %}
+          </td>
+          <td class="text-end">
+            {% if r.statut == 'planifie' %}
+              <div class="d-flex gap-1 justify-content-end">
+                {% if r.date_heure <= maintenant %}
+                <form method="post" action="{% url 'centre_rdv_statut' r.pk %}">
+                  {% csrf_token %}
+                  <input type="hidden" name="action" value="effectue">
+                  <button class="btn btn-sm btn-success" type="submit">Effectué</button>
+                </form>
+                {% endif %}
+                <form method="post" action="{% url 'centre_rdv_statut' r.pk %}"
+                      onsubmit="return confirm('Annuler ce rendez-vous ?');">
+                  {% csrf_token %}
+                  <input type="hidden" name="action" value="annule">
+                  <button class="btn btn-sm btn-outline-danger" type="submit">Annuler</button>
+                </form>
+              </div>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="text-center text-secondary py-4">Aucun rendez-vous.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

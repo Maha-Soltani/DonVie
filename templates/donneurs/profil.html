@@ -1,0 +1,57 @@
+{% extends "donneurs/base_donneur.html" %}
+
+{% block contenu_donneur %}
+<h1 class="h3 fw-bold mb-4">Mon profil</h1>
+
+{% if derniere_demande %}
+  {% if en_attente %}
+  <div class="alert alert-warning" role="status">
+    <b>Demande de modification en attente.</b> Envoyée le {{ derniere_demande.date_demande|date:"d/m/Y" }}.
+    L’administrateur la traitera prochainement.
+  </div>
+  {% elif derniere_demande.statut == 'acceptee' %}
+  <div class="alert alert-success" role="status">
+    Votre dernière demande de modification ({{ derniere_demande.date_reponse|date:"d/m/Y" }}) a été <b>acceptée</b> :
+    vos informations sont à jour.
+  </div>
+  {% else %}
+  <div class="alert alert-danger" role="status">
+    Votre dernière demande de modification ({{ derniere_demande.date_reponse|date:"d/m/Y" }}) a été <b>refusée</b>.
+    {% if derniere_demande.reponse %}<br>Motif : {{ derniere_demande.reponse }}{% endif %}
+  </div>
+  {% endif %}
+{% endif %}
+
+<div class="card">
+  <div class="card-body">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <h2 class="h5 mb-0">Mes informations</h2>
+      {% if en_attente %}
+        <span class="btn btn-outline-secondary disabled" aria-disabled="true">Demande en attente</span>
+      {% else %}
+        <a class="btn btn-outline-primary" href="{% url 'donneur_profil_modifier' %}">
+          <i class="fas fa-pen me-1" aria-hidden="true"></i>Modifier
+        </a>
+      {% endif %}
+    </div>
+    <dl class="row mb-3">
+      <dt class="col-sm-4">Nom complet</dt>
+      <dd class="col-sm-8">{{ c.prenom }} {{ c.nom }}</dd>
+      <dt class="col-sm-4">Date de naissance</dt>
+      <dd class="col-sm-8">{{ c.date_naissance|date:"d/m/Y" }}</dd>
+      <dt class="col-sm-4">Groupe sanguin</dt>
+      <dd class="col-sm-8">{{ c.groupe_sanguin|default:"Non renseigné" }}</dd>
+      <dt class="col-sm-4">Ville</dt>
+      <dd class="col-sm-8">{{ c.ville }}</dd>
+      <dt class="col-sm-4">Téléphone</dt>
+      <dd class="col-sm-8">{{ c.telephone }}</dd>
+      <dt class="col-sm-4">Email</dt>
+      <dd class="col-sm-8">{{ c.email }}</dd>
+    </dl>
+    <p class="small text-secondary mb-0">
+      Pour changer une information, cliquez sur « Modifier » : votre demande sera
+      envoyée à l’administrateur, qui la validera.
+    </p>
+  </div>
+</div>
+{% endblock %}

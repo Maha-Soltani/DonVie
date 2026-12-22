@@ -1,0 +1,76 @@
+{% extends "centres/base_centre.html" %}
+
+{% block contenu_centre %}
+
+<a href="{% url 'centre_demandes_don' %}" class="text-decoration-none">← Retour aux demandes de don</a>
+<h1 class="h3 fw-bold mt-2 mb-4">Demande de don</h1>
+
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card"><div class="card-body">
+      <h2 class="h5 mb-3">Donneur</h2>
+      <dl class="row mb-0">
+        <dt class="col-sm-5">Nom</dt>
+        <dd class="col-sm-7">{{ d.donneur.candidature.prenom }} {{ d.donneur.candidature.nom }}</dd>
+        <dt class="col-sm-5">Groupe sanguin</dt>
+        <dd class="col-sm-7">{{ d.donneur.candidature.groupe_sanguin|default:"Non renseigné" }}</dd>
+        <dt class="col-sm-5">Téléphone</dt>
+        <dd class="col-sm-7">{{ d.donneur.candidature.telephone }}</dd>
+        <dt class="col-sm-5">Date souhaitée</dt>
+        <dd class="col-sm-7"><b>{{ d.date_souhaitee|date:"l d/m/Y" }}</b></dd>
+        {% if d.besoin %}
+        <dt class="col-sm-5">Publication</dt>
+        <dd class="col-sm-7">{{ d.besoin.titre }}</dd>
+        {% endif %}
+      </dl>
+    </div></div>
+  </div>
+
+  <div class="col-lg-7">
+
+    {% if form_accepter.errors or form_refuser.errors %}
+    <div class="alert alert-danger" role="alert">
+      <ul class="mb-0">
+        {% for erreur in form_accepter.non_field_errors %}<li>{{ erreur }}</li>{% endfor %}
+        {% for champ in form_accepter %}{% for erreur in champ.errors %}<li><b>{{ champ.label }} :</b> {{ erreur }}</li>{% endfor %}{% endfor %}
+        {% for champ in form_refuser %}{% for erreur in champ.errors %}<li><b>{{ champ.label }} :</b> {{ erreur }}</li>{% endfor %}{% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    <div class="card mb-4"><div class="card-body">
+      <h2 class="h5 mb-3">Accepter et fixer le rendez-vous</h2>
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="accepter">
+        <div class="mb-3">
+          <label for="date_heure" class="form-label">Date et heure du rendez-vous <span class="text-danger" aria-hidden="true">*</span></label>
+          <input id="date_heure" name="date_heure" type="datetime-local" class="form-control"
+                 value="{% if form_accepter %}{{ form_accepter.date_heure.value|default:'' }}{% else %}{{ proposition|date:'Y-m-d' }}T{{ proposition|date:'H:i' }}{% endif %}"
+                 required>
+        </div>
+        <div class="mb-3">
+          <label for="reponse_ok" class="form-label">Message au donneur (facultatif)</label>
+          <textarea id="reponse_ok" name="reponse" rows="2" maxlength="500" class="form-control">{% if form_accepter %}{{ form_accepter.reponse.value|default:'' }}{% endif %}</textarea>
+        </div>
+        <button class="btn btn-success" type="submit">✔ Accepter la demande</button>
+      </form>
+    </div></div>
+
+    <div class="card"><div class="card-body">
+      <h2 class="h5 mb-3">Refuser la demande</h2>
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="refuser">
+        <div class="mb-3">
+          <label for="reponse_non" class="form-label">Réponse au donneur <span class="text-danger" aria-hidden="true">*</span></label>
+          <textarea id="reponse_non" name="reponse" rows="2" maxlength="500" class="form-control" required>{% if form_refuser %}{{ form_refuser.reponse.value|default:'' }}{% endif %}</textarea>
+        </div>
+        <button class="btn btn-outline-danger" type="submit">Refuser la demande</button>
+      </form>
+    </div></div>
+
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,1266 @@
+/* Couleur principale de la plateforme : rouge sang.
+   On remplace la couleur « primary » de Bootstrap par la nôtre. */
+:root {
+  --bs-primary: #c0152f;
+  --bs-primary-rgb: 192, 21, 47;
+  --bs-link-color-rgb: 192, 21, 47;
+}
+
+
+/* Barre de navigation fixe : on décale la page de sa hauteur,
+   et les liens d'ancre s'arrêtent juste sous la barre. */
+html {
+  scroll-behavior: smooth;
+}
+
+
+.navbar .nav-link:hover {
+  color: #f12020;
+}
+
+/* Boutons rouges */
+.btn-primary {
+  --bs-btn-bg: #c0152f;
+  --bs-btn-border-color: #c0152f;
+  --bs-btn-hover-bg: #a01127;
+  --bs-btn-hover-border-color: #a01127;
+  --bs-btn-active-bg: #a01127;
+  --bs-btn-active-border-color: #a01127;
+}
+.btn-outline-primary {
+  --bs-btn-color: #c0152f;
+  --bs-btn-border-color: #c0152f;
+  --bs-btn-hover-bg: #c0152f;
+  --bs-btn-hover-border-color: #c0152f;
+  --bs-btn-active-bg: #c0152f;
+  --bs-btn-active-border-color: #c0152f;
+}
+
+
+
+/* =================================
+   NAVBAR PRINCIPALE - DONVIE
+================================= */
+
+.main-header {
+    background-color: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+}
+
+/* Première barre */
+
+.main-header .navbar {
+    min-height: 95px;
+    padding: 12px 0;
+}
+
+/* Identité DonVie */
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.flag-logo {
+    width: 42px;
+    height: 28px;
+    object-fit: cover;
+    border-radius: 3px;
+    border: 1px solid #eeeeee;
+}
+
+.ministry-logo {
+    width: 53px;
+    height: 53px;
+    object-fit: contain;
+}
+
+.brand-name {
+    font-size: 27px;
+    font-weight: 800;
+    color: #8f6a6a;
+    text-decoration: none;
+    margin-left: 5px;
+}
+
+.brand-name span {
+    color: #c8203b;
+}
+
+/* Liens principaux */
+
+.navbar .nav-link {
+    color: #444444;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 12px 10px !important;
+    transition: 0.3s;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+    color: #c8203b;
+}
+
+/* Menu déroulant */
+
+.navbar .dropdown-menu {
+    border: 1px solid #eeeeee;
+    border-radius: 8px;
+    padding: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.navbar .dropdown-item {
+    padding: 10px 15px;
+    color: #555555;
+    border-radius: 5px;
+}
+
+.navbar .dropdown-item:hover {
+    background-color: #f8eeee;
+    color: #c8203b;
+}
+
+/* Bouton connexion */
+
+.login-btn {
+    border: 1px solid #c8203b;
+    color: #c8203b;
+    background: white;
+    border-radius: 8px;
+    padding: 10px 18px;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background-color: #c8203b;
+    color: white;
+}
+
+/* Logo de la plateforme DonVie */
+.donvie-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    margin-left: 5px;
+}
+
+/* Recherche */
+
+.navbar-search {
+    margin: 0;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    border: 1px solid #d8cccc;
+    background: white;
+    border-radius: 25px;
+    padding: 3px 10px;
+}
+
+.search-box input {
+    width: 125px;
+    border: none;
+    outline: none;
+    padding: 7px;
+    font-size: 13px;
+    background: transparent;
+}
+
+.search-box button {
+    border: none;
+    background: transparent;
+    color: #8f6a6a;
+    cursor: pointer;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 991px) {
+
+    .navbar .navbar-collapse {
+        padding-top: 15px;
+    }
+
+    .navbar-nav {
+        align-items: flex-start !important;
+    }
+
+    .navbar .nav-link {
+        padding: 10px 0 !important;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .brand-name {
+        font-size: 23px;
+    }
+
+    .flag-logo {
+        width: 35px;
+        height: 24px;
+    }
+
+    .ministry-logo {
+        width: 43px;
+        height: 43px;
+    }
+
+}
+
+
+
+
+/* HERO / PHOTO DE COUVERTURE */
+
+.hero {
+    min-height: 85vh;
+
+    background-image:
+        linear-gradient(
+            rgba(248, 91, 125, 0.55),
+            rgba(238, 226, 226, 0.55)
+        ),
+        url("../img/don.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+    padding: 80px 5%;
+    color: rgb(230, 216, 216);
+
+    
+    
+}
+
+.hero-content {
+    max-width: 750px;
+    margin: left;
+   
+}
+
+.hero-tag {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    color: #c52020;
+}
+
+.hero h1 {
+    color: #ffffff;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.2;
+    margin-bottom: 20px;
+    
+}
+
+.hero p {
+    font-size: 1.15rem;
+    line-height: 2.8;
+    max-width: 550px;
+    margin-bottom: 30px;
+    color: #ffffff;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.hero-buttons a {
+    text-decoration: none;
+    padding: 14px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background-color: #d62839;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #b71c2c;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    border: 2px solid white;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: white;
+    color: #8b1525;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .hero {
+        min-height: 70vh;
+        padding: 60px 6%;
+        background-position: center;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons a {
+        text-align: center;
+    }
+}
+
+
+/* Chiffres clés */
+.stats {
+  background: #c0152f;
+  color: #fff;
+}
+
+/* Pastille numérotée des 4 étapes */
+.step-number {
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #c0152f;
+  color: #fff;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  margin-bottom: .75rem;
+}
+
+/* Champs de formulaire : contour rouge quand on clique dedans */
+.form-control:focus,
+.form-select:focus {
+  border-color: #c0152f;
+  box-shadow: 0 0 0 .25rem rgba(192, 21, 47, .2);
+}
+.form-check-input:checked {
+  background-color: #c0152f;
+  border-color: #c0152f;
+}
+
+/* Message flottant de confirmation */
+.toast-container .toast {
+  width: min(520px, 92vw);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .25);
+}
+
+/* Espace administrateur : onglets de la liste en rouge DonVie */
+.nav-pills {
+  --bs-nav-pills-link-active-bg: #c0152f;
+  --bs-nav-link-color: #c0152f;
+  --bs-nav-link-hover-color: #a01127;
+}
+
+/* Barre de recherche de l'en-tête de l'espace administrateur */
+.search-admin input {
+  width: 220px;
+}
+
+/* Identite visuelle commune */
+:root {
+  --bs-primary: #b51f3b;
+  --bs-primary-rgb: 181, 31, 59;
+  --bs-link-color: #a71934;
+  --bs-link-hover-color: #7f1328;
+  --dv-ink: #24232a;
+  --dv-muted: #6d7079;
+  --dv-surface: #ffffff;
+  --dv-background: #f5f6f8;
+  --dv-border: #e7e8ec;
+  --dv-red: #b51f3b;
+  --dv-red-dark: #92182f;
+  --dv-shadow: 0 10px 28px rgba(27, 31, 42, .07);
+}
+
+html {
+  scroll-padding-top: 100px;
+}
+
+body {
+  color: var(--dv-ink);
+  background: var(--dv-background);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+}
+
+main {
+  min-height: 55vh;
+}
+
+.main-header {
+  box-shadow: 0 3px 18px rgba(24, 24, 32, .08);
+}
+
+.main-header .navbar {
+  min-height: 82px;
+}
+
+.brand-name {
+  letter-spacing: -.04em;
+}
+
+.navbar .nav-link {
+  border-radius: .6rem;
+  transition: color .18s ease, background-color .18s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus-visible {
+  color: var(--dv-red-dark);
+  background-color: #fff3f5;
+}
+
+.navbar-search {
+  border-color: var(--dv-border);
+  padding: 3px 8px;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.navbar-search:focus-within {
+  border-color: var(--dv-red);
+  box-shadow: 0 0 0 .2rem rgba(181, 31, 59, .12);
+}
+
+.navbar-search input {
+  width: 155px;
+}
+
+.login-btn {
+  border-radius: .7rem;
+  font-weight: 600;
+}
+
+.hero {
+  min-height: min(680px, calc(100vh - 82px));
+  background-image:
+    linear-gradient(90deg, rgba(42, 17, 26, .82), rgba(75, 23, 39, .32)),
+    url("../img/don.jpg");
+  padding: clamp(56px, 9vw, 112px) 7%;
+}
+
+.hero-content {
+  width: min(100%, 1120px);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  max-width: 680px;
+  font-size: clamp(2.6rem, 6vw, 4.7rem);
+  font-weight: 800;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .18);
+}
+
+.hero p {
+  max-width: 500px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, .92);
+}
+
+.hero .btn-primary {
+  --bs-btn-bg: var(--dv-red);
+  --bs-btn-border-color: var(--dv-red);
+  --bs-btn-hover-bg: var(--dv-red-dark);
+  --bs-btn-hover-border-color: var(--dv-red-dark);
+  padding: .85rem 1.4rem;
+  border-radius: .75rem;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(102, 12, 32, .24);
+}
+
+main > section:not(.hero) {
+  scroll-margin-top: 100px;
+}
+
+#faq,
+#centres {
+  padding-top: clamp(3rem, 6vw, 5rem) !important;
+  padding-bottom: clamp(3rem, 6vw, 5rem) !important;
+}
+
+#faq h2,
+#centres h2,
+#candidater h2 {
+  color: var(--dv-ink);
+  letter-spacing: -.03em;
+}
+
+.card {
+  border: 1px solid var(--dv-border);
+  border-radius: 1rem;
+  background-color: var(--dv-surface);
+  box-shadow: var(--dv-shadow);
+}
+
+.card-body {
+  padding: 1.35rem;
+}
+
+#faq .card {
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+#faq .card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 34px rgba(27, 31, 42, .11);
+}
+
+.step-number {
+  width: 38px;
+  height: 38px;
+  background: #fff0f3;
+  color: var(--dv-red-dark);
+}
+
+#candidater {
+  background: var(--dv-background) !important;
+}
+
+#candidater form.card {
+  border-color: var(--dv-border);
+  box-shadow: 0 16px 40px rgba(27, 31, 42, .08);
+}
+
+#centres .list-group {
+  overflow: hidden;
+  border-radius: 1rem;
+  box-shadow: var(--dv-shadow);
+}
+
+#centres .list-group-item {
+  padding: 1rem 1.2rem;
+  border-color: var(--dv-border);
+}
+
+.form-label {
+  color: #393942;
+  font-weight: 600;
+}
+
+.form-control,
+.form-select {
+  min-height: 44px;
+  border-color: #dfe1e6;
+  border-radius: .65rem;
+  color: var(--dv-ink);
+}
+
+textarea.form-control {
+  min-height: auto;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--dv-red);
+  box-shadow: 0 0 0 .22rem rgba(181, 31, 59, .13);
+}
+
+.form-check-input:checked {
+  background-color: var(--dv-red);
+  border-color: var(--dv-red);
+}
+
+.btn {
+  border-radius: .65rem;
+  font-weight: 600;
+  transition: background-color .18s ease, border-color .18s ease,
+    color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--dv-red);
+  --bs-btn-border-color: var(--dv-red);
+  --bs-btn-hover-bg: var(--dv-red-dark);
+  --bs-btn-hover-border-color: var(--dv-red-dark);
+  --bs-btn-active-bg: var(--dv-red-dark);
+  --bs-btn-active-border-color: var(--dv-red-dark);
+}
+
+.btn-primary:hover,
+.btn-success:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(27, 31, 42, .14);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--dv-red);
+  --bs-btn-border-color: var(--dv-red);
+  --bs-btn-hover-bg: var(--dv-red);
+  --bs-btn-hover-border-color: var(--dv-red);
+  --bs-btn-active-bg: var(--dv-red-dark);
+}
+
+.bg-light {
+  background-color: var(--dv-background) !important;
+}
+
+section.bg-light.border-bottom {
+  border-color: var(--dv-border) !important;
+}
+
+.nav-pills {
+  --bs-nav-pills-link-active-bg: var(--dv-red);
+  --bs-nav-link-color: var(--dv-red);
+  --bs-nav-link-hover-color: var(--dv-red-dark);
+  gap: .35rem;
+}
+
+.nav-pills .nav-link {
+  border-radius: .65rem;
+  font-weight: 600;
+}
+
+.badge {
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  padding: .45em .7em;
+}
+
+.table {
+  --bs-table-bg: transparent;
+  margin-bottom: 0;
+}
+
+.table thead th {
+  color: #555964;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.table > :not(caption) > * > * {
+  padding: .85rem 1rem;
+  border-bottom-color: var(--dv-border);
+}
+
+.table-hover > tbody > tr:hover > * {
+  --bs-table-bg-state: #fff7f8;
+}
+
+.toast-container .toast {
+  border-radius: .8rem;
+}
+
+footer {
+  border-color: var(--dv-border) !important;
+  background-color: #fff !important;
+}
+
+.scroll-to-top {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 1050;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--dv-red);
+  box-shadow: 0 8px 24px rgba(181, 31, 59, .38);
+  cursor: pointer;
+  transition: transform .2s ease, background-color .2s ease;
+}
+
+.scroll-to-top i {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.scroll-to-top:hover,
+.scroll-to-top:focus-visible {
+  background: var(--dv-red-dark);
+  transform: translateY(-3px);
+}
+
+.scroll-to-top[hidden] {
+  display: none;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(181, 31, 59, .5);
+  outline-offset: 2px;
+}
+
+@media (max-width: 991px) {
+  .main-header .navbar {
+    min-height: 72px;
+  }
+
+  .navbar .navbar-collapse {
+    padding: .75rem 0 1rem;
+  }
+
+  .navbar-nav {
+    gap: .2rem !important;
+  }
+
+  .navbar-search {
+    width: min(100%, 360px);
+    margin: .4rem 0;
+  }
+
+  .navbar-search input {
+    width: 100%;
+  }
+
+  .hero {
+    min-height: 570px;
+  }
+}
+
+@media (max-width: 576px) {
+  .main-header .container-fluid {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .navbar-brand {
+    gap: 6px !important;
+  }
+
+  .brand-name {
+    font-size: 21px;
+    margin-left: 0;
+  }
+
+  .flag-logo {
+    width: 31px;
+    height: 22px;
+  }
+
+  .ministry-logo,
+  .donvie-logo {
+    width: 38px;
+    height: 38px;
+  }
+
+  .hero {
+    min-height: 510px;
+    padding: 64px 7%;
+    background-position: 58% center;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.35rem, 11vw, 3.2rem);
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .hero .btn-primary {
+    width: 100%;
+    padding: .8rem 1rem;
+  }
+
+  .card-body {
+    padding: 1.1rem;
+  }
+
+  .toast-container {
+    right: 0;
+    left: 0 !important;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bs-primary: #e25a73;
+  --bs-primary-rgb: 226, 90, 115;
+  --bs-body-bg: #17191f;
+  --bs-body-bg-rgb: 23, 25, 31;
+  --bs-body-color: #eceef3;
+  --bs-body-color-rgb: 236, 238, 243;
+  --bs-emphasis-color: #ffffff;
+  --bs-secondary-color: #b6bac5;
+  --bs-secondary-bg: #22252d;
+  --bs-secondary-bg-rgb: 34, 37, 45;
+  --bs-tertiary-bg: #2a2d36;
+  --bs-tertiary-bg-rgb: 42, 45, 54;
+  --bs-border-color: #3a3e49;
+  --bs-link-color: #ff91a4;
+  --bs-link-color-rgb: 255, 145, 164;
+  --bs-link-hover-color: #ffb4c0;
+  --bs-link-hover-color-rgb: 255, 180, 192;
+  --dv-ink: #eceef3;
+  --dv-muted: #b6bac5;
+  --dv-surface: #22252d;
+  --dv-background: #17191f;
+  --dv-border: #3a3e49;
+  --dv-red: #e25a73;
+  --dv-red-dark: #c6405a;
+  --dv-shadow: 0 10px 28px rgba(0, 0, 0, .2);
+}
+
+[data-theme="dark"] body,
+[data-theme="dark"] .main-header,
+[data-theme="dark"] .navbar {
+  color: var(--dv-ink);
+  background-color: var(--dv-background) !important;
+}
+
+[data-theme="dark"] .navbar .nav-link {
+  color: #e4e6ec;
+}
+
+[data-theme="dark"] .navbar .nav-link:hover,
+[data-theme="dark"] .navbar .nav-link:focus-visible {
+  color: #ff9aab;
+  background-color: #33242a;
+}
+
+[data-theme="dark"] .navbar-toggler {
+  border-color: var(--dv-border);
+}
+
+[data-theme="dark"] .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+[data-theme="dark"] .login-btn,
+[data-theme="dark"] .theme-toggle {
+  color: #ff91a4;
+  border-color: #a83b51;
+  background-color: #292129;
+}
+
+[data-theme="dark"] .login-btn:hover,
+[data-theme="dark"] .theme-toggle:hover {
+  color: #fff;
+  border-color: var(--dv-red);
+  background-color: #8d263c;
+}
+
+[data-theme="dark"] .search-box {
+  border-color: var(--dv-border);
+  background-color: #22252d;
+}
+
+[data-theme="dark"] .search-box input {
+  color: var(--dv-ink);
+}
+
+[data-theme="dark"] .search-box input::placeholder {
+  color: #a6aab5;
+}
+
+[data-theme="dark"] .search-box button {
+  color: #ff91a4;
+}
+
+[data-theme="dark"] .card,
+[data-theme="dark"] .list-group-item,
+[data-theme="dark"] .dropdown-menu,
+[data-theme="dark"] .table {
+  color: var(--dv-ink);
+  background-color: var(--dv-surface);
+  border-color: var(--dv-border);
+}
+
+[data-theme="dark"] .table thead th,
+[data-theme="dark"] .table-light,
+[data-theme="dark"] .table-light > th,
+[data-theme="dark"] .table-light > td {
+  color: #e2e4eb;
+  background-color: #2a2d36;
+  border-color: var(--dv-border);
+}
+
+[data-theme="dark"] .table-hover > tbody > tr:hover > * {
+  --bs-table-bg-state: #303039;
+  color: #fff;
+}
+
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+  color: var(--dv-ink);
+  background-color: #1d2027;
+  border-color: #484d59;
+}
+
+[data-theme="dark"] .form-control::placeholder {
+  color: #a6aab5;
+}
+
+[data-theme="dark"] .form-control:focus,
+[data-theme="dark"] .form-select:focus {
+  background-color: #1d2027;
+  border-color: #e25a73;
+  box-shadow: 0 0 0 .22rem rgba(226, 90, 115, .2);
+}
+
+[data-theme="dark"] .form-control:disabled,
+[data-theme="dark"] .form-select:disabled {
+  color: #a6aab5;
+  background-color: #2a2d36;
+}
+
+[data-theme="dark"] .form-label,
+[data-theme="dark"] .form-check-label,
+[data-theme="dark"] dt {
+  color: #e2e4eb;
+}
+
+[data-theme="dark"] .form-text,
+[data-theme="dark"] .text-secondary {
+  color: var(--dv-muted) !important;
+}
+
+[data-theme="dark"] .text-dark {
+  color: var(--dv-ink) !important;
+}
+
+[data-theme="dark"] .bg-light,
+[data-theme="dark"] section.bg-light.border-bottom {
+  background-color: #1d2027 !important;
+  border-color: var(--dv-border) !important;
+}
+
+[data-theme="dark"] .bg-white,
+[data-theme="dark"] footer {
+  color: var(--dv-ink) !important;
+  background-color: #1d2027 !important;
+}
+
+[data-theme="dark"] .text-bg-light {
+  color: #e6e8ee !important;
+  background-color: #3a3e49 !important;
+}
+
+[data-theme="dark"] .nav-pills {
+  --bs-nav-link-color: #ff91a4;
+  --bs-nav-link-hover-color: #ffb4c0;
+  --bs-nav-pills-link-active-bg: #a8324a;
+}
+
+[data-theme="dark"] .page-link {
+  color: #ff91a4;
+  background-color: #22252d;
+  border-color: var(--dv-border);
+}
+
+[data-theme="dark"] .page-item.active .page-link {
+  color: #fff;
+  background-color: #a8324a;
+  border-color: #a8324a;
+}
+
+[data-theme="dark"] hr {
+  color: #747986;
+  opacity: .35;
+}
+
+[data-theme="dark"] code {
+  color: #ff91a4;
+}
+
+[data-theme="dark"] .hero .btn-primary {
+  color: #fff;
+}
+
+/* Section Centres de l'accueil */
+.centre-card {
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.centre-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--dv-shadow);
+}
+
+/* Questions fréquentes (Comment ça marche) */
+.accordion.faq {
+  --bs-accordion-bg: var(--dv-surface);
+  --bs-accordion-color: var(--dv-ink);
+  --bs-accordion-border-color: var(--dv-border);
+  --bs-accordion-btn-color: var(--dv-ink);
+  --bs-accordion-btn-bg: var(--dv-surface);
+  --bs-accordion-active-color: var(--dv-red);
+  --bs-accordion-active-bg: rgba(181, 31, 59, .07);
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 .2rem rgba(181, 31, 59, .2);
+}
+
+.faq .accordion-item {
+  margin-bottom: .75rem;
+  border: 1px solid var(--dv-border);
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: var(--dv-shadow);
+}
+
+.faq .accordion-button {
+  padding: 1.1rem 1.35rem;
+  font-weight: 600;
+}
+
+.faq .accordion-body {
+  padding: 1.35rem;
+  color: var(--dv-ink);
+  line-height: 1.7;
+}
+
+[data-theme="dark"] .faq .accordion-button::after {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+[data-theme="dark"] .faq .accordion-button:not(.collapsed) {
+  background-color: rgba(226, 90, 115, .12);
+}
+
+/* Galerie : une photo à la fois */
+#galerie {
+  padding-top: clamp(3rem, 6vw, 5rem) !important;
+  padding-bottom: clamp(3rem, 6vw, 5rem) !important;
+}
+
+#galerie h2 {
+  color: var(--dv-ink);
+  letter-spacing: -.03em;
+}
+
+.galerie-cadre {
+  max-width: 900px;
+}
+
+.galerie-photo {
+  aspect-ratio: 16 / 9;
+  border-radius: 1rem;
+  background: #1b1f2a;
+  box-shadow: var(--dv-shadow);
+  overflow: hidden;
+}
+
+.galerie-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;      /* l'image n'est pas cliquable */
+  user-select: none;
+}
+
+.galerie-legende {
+  min-height: 3rem;
+  margin-top: .9rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--dv-ink);
+}
+
+/* Formulaire Candidater : fenêtres flottantes */
+#modalConfirmation .recap dd {
+  word-break: break-word;
+}
+
+[data-theme="dark"] #modalSante .modal-content,
+[data-theme="dark"] #modalConfirmation .modal-content {
+  color: var(--dv-ink);
+  background-color: var(--dv-surface);
+}
+
+[data-theme="dark"] #modalSante .btn-close,
+[data-theme="dark"] #modalConfirmation .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* Résultats de la recherche (menu) : seul le mot trouvé est surligné en rouge clair */
+mark.recherche-mot {
+  padding: 0 .15em;
+  border-radius: .25em;
+  color: inherit;
+  background-color: #ffb3c0;
+}
+
+[data-theme="dark"] mark.recherche-mot {
+  background-color: rgba(226, 90, 115, .45);
+}
+
+/* Espace donneur : menu vertical + publications */
+.min-w-0 {
+  min-width: 0;
+}
+
+.donneur-avatar {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #d94560, #92182f);
+}
+
+.donneur-menu .nav-link {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .7rem .9rem;
+  border-radius: .75rem;
+  font-weight: 600;
+  color: var(--dv-ink);
+  transition: background-color .2s ease, color .2s ease;
+}
+
+.donneur-menu .nav-link i {
+  width: 1.25rem;
+  text-align: center;
+}
+
+.donneur-menu .nav-link:hover {
+  background-color: rgba(181, 31, 59, .08);
+}
+
+.donneur-menu .nav-link.active {
+  color: #fff;
+  background-color: var(--dv-red-dark);
+}
+
+@media (min-width: 992px) {
+  .donneur-menu {
+    position: sticky;
+    top: 7rem;
+  }
+}
+
+.besoin {
+  border-left: 4px solid var(--dv-border);
+}
+
+.besoin-critique {
+  border-left-color: #dc3545;
+}
+
+.besoin-urgente {
+  border-left-color: #f0a400;
+}
+
+.besoin-groupe {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, #d94560, #92182f);
+  box-shadow: 0 6px 16px rgba(146, 24, 47, .3);
+}
+
+.besoin-groupe-tous {
+  font-size: .85rem;
+  background: linear-gradient(135deg, #6d7079, #3d4048);
+  box-shadow: none;
+}
+
+/* Statistiques du donneur : graphique en barres */
+.stat-barres {
+  display: flex;
+  align-items: flex-end;
+  gap: .4rem;
+  height: 190px;
+}
+
+.stat-barre {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  min-width: 0;
+}
+
+.stat-valeur {
+  min-height: 1.2em;
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.stat-colonne {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: flex-end;
+  width: 100%;
+  border-radius: .4rem;
+  background: var(--dv-border);
+  overflow: hidden;
+}
+
+.stat-remplissage {
+  width: 100%;
+  border-radius: .4rem .4rem 0 0;
+  background: linear-gradient(180deg, #d94560, #92182f);
+  transition: height .4s ease;
+}
+
+.stat-mois {
+  margin-top: .35rem;
+  font-size: .7rem;
+  color: var(--dv-muted, #6c757d);
+}
+
+/* Publication : contenu à gauche, bouton Donner à droite */
+.besoin-contenu {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.besoin-action {
+  flex: 0 0 auto;
+}

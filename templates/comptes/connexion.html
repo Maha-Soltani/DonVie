@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{# Page de connexion : l'en-tête ne garde que les logos #}
+{% block menu_principal %}{% endblock %}
+{% block barre_secondaire %}{% endblock %}
+
+{% block title %}Connexion – DonVie{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="col-md-8 col-lg-4 mx-auto">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+
+          {% if profil != 'admin' %}
+          <!-- Un bouton par profil -->
+          <div class="btn-group w-100 mb-4" role="group" aria-label="Type de compte">
+            <a class="btn btn-outline-primary {% if profil == 'donneur' %}active{% endif %}"
+               href="?profil=donneur{% if next %}&amp;next={{ next|urlencode }}{% endif %}"
+               {% if profil == 'donneur' %}aria-current="page"{% endif %}>
+              <i class="fas fa-user me-1" aria-hidden="true"></i>Donneur
+            </a>
+            <a class="btn btn-outline-primary {% if profil == 'centre' %}active{% endif %}"
+               href="?profil=centre{% if next %}&amp;next={{ next|urlencode }}{% endif %}"
+               {% if profil == 'centre' %}aria-current="page"{% endif %}>
+              <i class="fas fa-hospital me-1" aria-hidden="true"></i>Centre
+            </a>
+          </div>
+          {% endif %}
+
+          {% if profil == 'centre' %}
+            <h1 class="h4 fw-bold mb-1">Connexion centre</h1>
+            <p class="text-secondary">Espace de votre centre de transfusion</p>
+          {% elif profil == 'admin' %}
+            <h1 class="h4 fw-bold mb-1">Connexion administrateur</h1>
+            <p class="text-secondary">Gestion de la plateforme</p>
+          {% else %}
+            <h1 class="h4 fw-bold mb-1">Connexion donneur</h1>
+            <p class="text-secondary">Accédez à votre espace donneur</p>
+          {% endif %}
+
+          {% if bloque %}
+          <div class="alert alert-danger" role="alert">
+            Trop de tentatives échouées. Réessayez dans 15 minutes.
+          </div>
+          {% elif erreur_profil %}
+          <div class="alert alert-warning" role="alert">{{ erreur_profil }}</div>
+          {% elif form.errors %}
+          <div class="alert alert-danger" role="alert">
+            Identifiant ou mot de passe incorrect.
+          </div>
+          {% endif %}
+
+          <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ next }}">
+            <input type="hidden" name="profil" value="{{ profil }}">
+            <div class="mb-3">
+              <label for="id_username" class="form-label">
+                {% if profil == 'centre' %}Identifiant du centre
+                {% elif profil == 'admin' %}Identifiant
+                {% else %}Identifiant (numéro de CIN){% endif %}
+              </label>
+              <input id="id_username" name="username" class="form-control"
+                     autocomplete="username" autofocus required>
+            </div>
+            <div class="mb-3">
+              <label for="id_password" class="form-label">Mot de passe</label>
+              <input id="id_password" name="password" type="password"
+                     class="form-control" autocomplete="current-password" required>
+            </div>
+            <button class="btn btn-primary w-100" type="submit">Se connecter</button>
+          </form>
+
+          <p class="text-center small mt-3 mb-0">
+            <a href="{% url 'accueil' %}"><i class="fas fa-arrow-left me-1" aria-hidden="true"></i>Retourner à l’accueil</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

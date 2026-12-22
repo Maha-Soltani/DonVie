@@ -1,0 +1,84 @@
+{% extends "centres/base_centre.html" %}
+
+{% block contenu_centre %}
+
+<h1 class="h3 fw-bold mb-4">Tableau de bord</h1>
+
+<!-- Chiffres clés -->
+<div class="row g-3 mb-4">
+  <div class="col-md-6 col-lg-3">
+    <div class="card text-center"><div class="card-body">
+      <div class="fs-2 fw-bold">{{ nb_a_venir }}</div>
+      <div class="text-secondary">Rendez-vous à venir</div>
+    </div></div>
+  </div>
+  <div class="col-md-6 col-lg-3">
+    <div class="card text-center"><div class="card-body">
+      <div class="fs-2 fw-bold {% if nb_demandes %}text-primary{% endif %}">{{ nb_demandes }}</div>
+      <div class="text-secondary">Demandes à traiter</div>
+    </div></div>
+  </div>
+  <div class="col-md-6 col-lg-3">
+    <div class="card text-center"><div class="card-body">
+      <a class="text-decoration-none" href="{% url 'centre_demandes_don' %}">
+        <div class="fs-2 fw-bold {% if nb_demandes_don %}text-primary{% endif %}">{{ nb_demandes_don }}</div>
+        <div class="text-secondary">Demandes de don</div>
+      </a>
+    </div></div>
+  </div>
+  <div class="col-md-6 col-lg-3">
+    <div class="card text-center"><div class="card-body">
+      <div class="fs-2 fw-bold">{{ nb_effectues_mois }}</div>
+      <div class="text-secondary">Dons effectués ce mois</div>
+    </div></div>
+  </div>
+</div>
+
+<div class="row g-4">
+
+  <!-- Demandes de modification en attente -->
+  <div class="col-lg-7">
+    <div class="card h-100">
+      <div class="card-body">
+        <h2 class="h5 mb-3">Demandes de modification à traiter</h2>
+        {% for d in demandes %}
+        <div class="border rounded p-3 mb-3">
+          <b>{{ d.rendez_vous.donneur }}</b><br>
+          <span class="small text-secondary">
+            Rendez-vous actuel : {{ d.rendez_vous.date_heure|date:"d/m/Y H:i" }}
+            → date souhaitée : <b>{{ d.nouvelle_date|date:"d/m/Y" }}</b>
+          </span>
+          <p class="mb-2 mt-2">« {{ d.motif|truncatechars:90 }} »</p>
+          <a class="btn btn-primary btn-sm" href="{% url 'centre_demande' d.pk %}">Traiter</a>
+        </div>
+        {% empty %}
+        <p class="text-secondary mb-0">Aucune demande en attente.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Prochains rendez-vous -->
+  <div class="col-lg-5">
+    <div class="card h-100">
+      <div class="card-body">
+        <h2 class="h5 mb-3">Prochains rendez-vous</h2>
+        {% for r in prochains %}
+        <div class="d-flex justify-content-between border-bottom py-2">
+          <span>{{ r.donneur }}</span>
+          <span class="text-secondary">{{ r.date_heure|date:"d/m H:i" }}</span>
+        </div>
+        {% empty %}
+        <p class="text-secondary mb-0">Aucun rendez-vous à venir.</p>
+        {% endfor %}
+        <div class="mt-3 d-flex gap-2">
+          <a class="btn btn-outline-primary btn-sm" href="{% url 'centre_rdv' %}">Tous les rendez-vous</a>
+          <a class="btn btn-primary btn-sm" href="{% url 'centre_rdv_nouveau' %}">Nouveau rendez-vous</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}
